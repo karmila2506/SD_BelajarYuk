@@ -51,7 +51,19 @@ export const MaterialManager: React.FC<MaterialManagerProps> = ({
   onShowToast,
 }) => {
   const { user } = useAuth();
-  const [materiList, setMateriList] = useState<MateriPembelajaran[]>(localDB.getMateri());
+  const targetSchoolId = user?.school_id || 'sch-sdn01';
+  const allowedRombelIds = useMemo(() => new Set(rombels.map((r) => r.id)), [rombels]);
+
+  const getScopedMateri = () =>
+    localDB.getMateri().filter((m) => {
+      if ((m.school_id || 'sch-sdn01') !== targetSchoolId) return false;
+      if (user?.role === 'GURU' && allowedRombelIds.size > 0 && !allowedRombelIds.has(m.rombel_id)) {
+        return false;
+      }
+      return true;
+    });
+
+  const [materiList, setMateriList] = useState<MateriPembelajaran[]>(getScopedMateri);
   const [selectedRombelId, setSelectedRombelId] = useState<string>('all');
   const [selectedMapelFilter, setSelectedMapelFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -96,7 +108,7 @@ export const MaterialManager: React.FC<MaterialManagerProps> = ({
   const docInputRef = useRef<HTMLInputElement>(null);
 
   const loadData = () => {
-    setMateriList(localDB.getMateri());
+    setMateriList(getScopedMateri());
   };
 
   useRealtimeSubscription({
@@ -145,13 +157,11 @@ export const MaterialManager: React.FC<MaterialManagerProps> = ({
   };
 
   const handleDelete = (id: string) => {
-    if (confirm('Bapak/Ibu yakin ingin menghapus materi pembelajaran ini?')) {
-      const all = localDB.getMateri();
-      const updated = all.filter((m) => m.id !== id);
-      localDB.saveMateri(updated);
-      loadData();
-      onShowToast('Materi berhasil dihapus.', 'info');
-    }
+    const all = localDB.getMateri();
+    const updated = all.filter((m) => m.id !== id);
+    localDB.saveMateri(updated);
+    loadData();
+    onShowToast('Materi berhasil dihapus.', 'info');
   };
 
   // Handle local image upload with compression
@@ -168,7 +178,7 @@ export const MaterialManager: React.FC<MaterialManagerProps> = ({
       }
       onShowToast(`Gambar "${file.name}" (${res.size}) berhasil diunggah!`, 'success');
     } catch (err: any) {
-      alert(err.message || 'Gagal memproses berkas gambar.');
+      onShowToast(err.message || 'Gagal memproses berkas gambar.', 'error');
     } finally {
       setIsUploadingImage(false);
     }
@@ -187,7 +197,7 @@ export const MaterialManager: React.FC<MaterialManagerProps> = ({
       setFormFileUkuran(res.size);
       onShowToast(`Dokumen "${res.name}" (${res.size}) berhasil dilampirkan!`, 'success');
     } catch (err: any) {
-      alert(err.message || 'Gagal membaca berkas dokumen.');
+      onShowToast(err.message || 'Gagal membaca berkas dokumen.', 'error');
     } finally {
       setIsUploadingDoc(false);
     }
@@ -220,7 +230,7 @@ export const MaterialManager: React.FC<MaterialManagerProps> = ({
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formJudul.trim() || !formTopik.trim()) {
-      alert('Judul dan topik materi wajib diisi!');
+      onShowToast('Judul dan topik materi wajib diisi!', 'error');
       return;
     }
 
@@ -267,6 +277,7 @@ export const MaterialManager: React.FC<MaterialManagerProps> = ({
     } else {
       const newMateri: MateriPembelajaran = {
         id: `mat-${Date.now()}`,
+        school_id: targetSchoolId,
         rombel_id: formRombelId,
         rombel_nama: currentR?.nama,
         mapel_id: formMapelId,
@@ -292,15 +303,19 @@ export const MaterialManager: React.FC<MaterialManagerProps> = ({
 
       localDB.saveMateri([newMateri, ...all]);
 
-      // Broadcast new material notification to all students in this rombel
+      // Broadcast new material notification to all students in this rombel & school
       const notifs = localDB.getNotifikasi();
       const allProfiles = localDB.getProfiles();
       const classStudents = allProfiles.filter(
-        (p) => p.role === 'SISWA' && p.rombel_id === formRombelId
+        (p) =>
+          p.role === 'SISWA' &&
+          (p.school_id || 'sch-sdn01') === targetSchoolId &&
+          p.rombel_id === formRombelId
       );
 
       const newNotifs = classStudents.map((st) => ({
         id: `notif-${Date.now()}-${st.id}`,
+        school_id: targetSchoolId,
         user_id: st.id,
         judul: `Materi Baru: ${newMateri.judul} 📚`,
         pesan: `${user.nama} mengunggah materi pelajaran baru di kelasmu. Ayo pelajari dan kumpulkan bintang!`,

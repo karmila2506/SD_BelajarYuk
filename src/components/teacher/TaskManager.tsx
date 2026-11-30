@@ -35,7 +35,19 @@ export const TaskManager: React.FC<TaskManagerProps> = ({
   onShowToast,
 }) => {
   const { user } = useAuth();
-  const [tugasList, setTugasList] = useState<Tugas[]>(localDB.getTugas());
+  const targetSchoolId = user?.school_id || 'sch-sdn01';
+  const allowedRombelIds = new Set(rombels.map((r) => r.id));
+
+  const getScopedTugas = () =>
+    localDB.getTugas().filter((t) => {
+      if ((t.school_id || 'sch-sdn01') !== targetSchoolId) return false;
+      if (user?.role === 'GURU' && allowedRombelIds.size > 0 && !allowedRombelIds.has(t.rombel_id)) {
+        return false;
+      }
+      return true;
+    });
+
+  const [tugasList, setTugasList] = useState<Tugas[]>(getScopedTugas);
   const [selectedRombelId, setSelectedRombelId] = useState<string>('all');
   const [selectedMapelFilter, setSelectedMapelFilter] = useState<string>('all');
   const [filterType, setFilterType] = useState<'ALL' | 'KUIS' | 'TUGAS'>('ALL');
@@ -93,7 +105,7 @@ export const TaskManager: React.FC<TaskManagerProps> = ({
   });
 
   const loadData = () => {
-    setTugasList(localDB.getTugas());
+    setTugasList(getScopedTugas());
   };
 
   useRealtimeSubscription({
@@ -104,26 +116,22 @@ export const TaskManager: React.FC<TaskManagerProps> = ({
   if (!user) return null;
 
   const handleDelete = (id: string) => {
-    if (confirm('Bapak/Ibu yakin ingin menghapus kuis/tugas ini? Seluruh data pengumpulan siswa akan ikut terhapus.')) {
-      const all = localDB.getTugas();
-      const target = all.find((t) => t.id === id);
-      const updated = all.filter((t) => t.id !== id);
-      localDB.saveTugas(updated);
-      localDB.addAuditLog({
-        user_id: user.id,
-        user_nama: user.nama,
-        user_role: 'GURU',
-        school_id: user.school_id,
-        school_nama: user.school_nama,
-        aksi: 'DELETE_TASK',
-        deskripsi: `Guru ${user.nama} menghapus tugas/kuis "${target?.judul || id}"`,
-      });
-      loadData();
-      onShowToast('Tugas/Kuis berhasil dihapus.', 'info');
-    }
+    const all = localDB.getTugas();
+    const target = all.find((t) => t.id === id);
+    const updated = all.filter((t) => t.id !== id);
+    localDB.saveTugas(updated);
+    localDB.addAuditLog({
+      user_id: user.id,
+      user_nama: user.nama,
+      user_role: 'GURU',
+      school_id: user.school_id,
+      school_nama: user.school_nama,
+      aksi: 'DELETE_TASK',
+      deskripsi: `Guru ${user.nama} menghapus tugas/kuis "${target?.judul || id}"`,
+    });
+    loadData();
+    onShowToast('Tugas/Kuis berhasil dihapus.', 'info');
   };
-
-  const allowedRombelIds = new Set(rombels.map((r) => r.id));
 
   const filteredTugas = tugasList.filter((t) => {
     if (user.role === 'GURU' && !allowedRombelIds.has(t.rombel_id)) {
@@ -237,12 +245,18 @@ export const TaskManager: React.FC<TaskManagerProps> = ({
     const currentTugas = localDB.getTugas();
     localDB.saveTugas([newQuiz, ...currentTugas]);
 
-    // Notify all students in the rombel
+    // Notify all students in the rombel & school
     const allProfiles = localDB.getProfiles();
-    const studentsInClass = allProfiles.filter((p) => p.role === 'SISWA' && p.rombel_id === targetRombel.id);
+    const studentsInClass = allProfiles.filter(
+      (p) =>
+        p.role === 'SISWA' &&
+        (p.school_id || 'sch-sdn01') === targetSchoolId &&
+        p.rombel_id === targetRombel.id
+    );
     const notifs = localDB.getNotifikasi();
     const newNotifs = studentsInClass.map((st) => ({
       id: `notif-quiz-${Date.now()}-${st.id}`,
+      school_id: targetSchoolId,
       user_id: st.id,
       judul: `Kuis Baru: ${newQuiz.judul} ⏱️`,
       pesan: `Bapak/Ibu ${user.nama} telah menerbitkan kuis ${targetMapel.nama} (${newQuiz.waktu_pengerjaan_menit ? `${newQuiz.waktu_pengerjaan_menit} menit` : 'tanpa batas waktu'}). Ayo kerjakan dan kumpulkan bintangmu!`,

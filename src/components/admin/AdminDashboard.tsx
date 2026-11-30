@@ -47,16 +47,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onShowToast }) =
   const [totalMateri, setTotalMateri] = useState(0);
   const [totalTugas, setTotalTugas] = useState(0);
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
+  const [selectedGradeFilter, setSelectedGradeFilter] = useState<'ALL' | '1' | '2' | '3' | '4' | '5' | '6'>('ALL');
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   const loadStats = () => {
-    setRombels(localDB.getRombel());
-    const profs = localDB.getProfiles();
+    if (!user) return;
+    const targetSchoolId = user.school_id || 'sch-sdn01';
+    const allRombels = localDB
+      .getRombel()
+      .filter((r) => (r.school_id || 'sch-sdn01') === targetSchoolId)
+      .sort((a, b) => a.tingkat_kelas - b.tingkat_kelas || a.nama.localeCompare(b.nama));
+    setRombels(allRombels);
+
+    const profs = localDB
+      .getProfiles()
+      .filter((p) => p.role !== 'SUPER_ADMIN' && (p.school_id || 'sch-sdn01') === targetSchoolId);
     setProfiles(profs);
-    setTotalMateri(localDB.getMateri().length);
-    setTotalTugas(localDB.getTugas().length);
+
+    const schoolMateri = localDB.getMateri().filter((m) => (m.school_id || 'sch-sdn01') === targetSchoolId);
+    const schoolTugas = localDB.getTugas().filter((t) => (t.school_id || 'sch-sdn01') === targetSchoolId);
+    setTotalMateri(schoolMateri.length);
+    setTotalTugas(schoolTugas.length);
 
     const schools = localDB.getSchools();
-    const mySchool = schools.find((s) => s.id === user?.school_id) || schools[0];
+    const mySchool = schools.find((s) => s.id === targetSchoolId) || schools[0];
     if (mySchool) {
       setCurrentSchool(mySchool);
       setSchoolForm({
@@ -74,7 +88,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onShowToast }) =
 
   useEffect(() => {
     loadStats();
-  }, []);
+  }, [user]);
 
   useRealtimeSubscription({
     table: 'profiles',
@@ -99,12 +113,50 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onShowToast }) =
 
   if (!user) return null;
 
+  const targetSchoolId = user.school_id || 'sch-sdn01';
   const totalSiswa = profiles.filter((p) => p.role === 'SISWA').length;
   const totalGuru = profiles.filter((p) => p.role === 'GURU').length;
   const activeStudentsOnline = profiles.filter(
     (p) => p.role === 'SISWA' && onlineUsers.includes(p.id)
   );
   const banner = getHeroBannerStyle(user);
+
+  const rombelGradeMap = new Map(rombels.map((r) => [r.id, r.tingkat_kelas]));
+  const gradeSummary = [1, 2, 3, 4, 5, 6].map((kelas) => {
+    const gradeRombels = rombels.filter((r) => r.tingkat_kelas === kelas);
+    const gradeStudents = profiles.filter((p) => {
+      if (p.role !== 'SISWA') return false;
+      const effectiveKelas = p.tingkat_kelas || (p.rombel_id ? rombelGradeMap.get(p.rombel_id) : undefined);
+      return effectiveKelas === kelas;
+    });
+    const gradeTeachers = profiles.filter((p) => {
+      if (p.role !== 'GURU') return false;
+      const effectiveKelas = p.tingkat_kelas || (p.rombel_id ? rombelGradeMap.get(p.rombel_id) : undefined);
+      return effectiveKelas === kelas;
+    });
+    return {
+      kelas,
+      fase: kelas <= 2 ? 'Fase A' : kelas <= 4 ? 'Fase B' : 'Fase C',
+      rombels: gradeRombels,
+      students: gradeStudents,
+      teachers: gradeTeachers,
+    };
+  });
+
+  const hasEmptyGrade = gradeSummary.some((g) => g.rombels.length === 0 || g.students.length === 0);
+
+  const handleProvisionMissingGrades = () => {
+    const res = localDB.provisionMissingGradesForSchool(
+      targetSchoolId,
+      currentSchool?.nama || user.school_nama,
+      currentSchool?.tahun_ajaran_aktif || '2024/2025'
+    );
+    loadStats();
+    onShowToast(
+      `Sinkronisasi selesai: +${res.addedRombels} rombel, +${res.addedTeachers} wali kelas, +${res.addedStudents} siswa ditambahkan!`,
+      'success'
+    );
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
@@ -116,7 +168,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onShowToast }) =
         <div className="relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold mb-3 border border-white/20">
             <ShieldCheck className="w-4 h-4 text-purple-300" />
-            <span>Administrator Sekolah • Kurikulum Merdeka</span>
+            <span>Administrator Sekolah • {currentSchool?.nama || user.school_nama || 'Kurikulum Merdeka'}</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-sm">
@@ -172,7 +224,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onShowToast }) =
           <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2">
             <BookOpen className="w-5 h-5" />
           </div>
-          <div className="text-2xl font-black text-slate-900">{localDB.getMapel().length}</div>
+          <div className="text-2xl font-black text-slate-900">
+            {localDB.getMapel().filter((m) => !m.school_id || m.school_id === targetSchoolId).length}
+          </div>
           <div className="text-[11px] font-bold text-slate-500 uppercase">Mata Pelajaran</div>
         </div>
 
@@ -192,6 +246,74 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onShowToast }) =
           </div>
           <div className="text-2xl font-black text-emerald-600">{activeStudentsOnline.length + 1}</div>
           <div className="text-[11px] font-bold text-slate-500 uppercase">Online Realtime</div>
+        </div>
+      </div>
+
+      {/* Synced Grade Levels Overview (Kelas 1 - 6) */}
+      <div className="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-xs space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <School className="w-4 h-4 text-blue-600" />
+              <span>Sebaran Siswa & Wali Kelas per Tingkatan (Kelas 1–6)</span>
+            </h2>
+            <p className="text-xs text-slate-500">
+              Klik salah satu tingkatan kelas untuk menyaring daftar anak (siswa) dan wali kelasnya.
+            </p>
+          </div>
+          {hasEmptyGrade && (
+            <button
+              type="button"
+              onClick={handleProvisionMissingGrades}
+              className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm self-start sm:self-auto"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Lengkapi Rombel & Siswa Kelas Kosong</span>
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {gradeSummary.map((g) => {
+            const isSelected = selectedGradeFilter === String(g.kelas) && activeTab === 'akun';
+            return (
+              <button
+                key={g.kelas}
+                type="button"
+                onClick={() => {
+                  const nextVal = String(g.kelas) as '1' | '2' | '3' | '4' | '5' | '6';
+                  setSelectedGradeFilter(isSelected ? 'ALL' : nextVal);
+                  setActiveTab('akun');
+                }}
+                className={`text-left p-3.5 rounded-2xl border transition flex flex-col justify-between gap-2 ${
+                  isSelected
+                    ? 'bg-blue-50 border-blue-400 ring-2 ring-blue-500/20'
+                    : g.students.length === 0
+                    ? 'bg-rose-50/60 border-rose-200 hover:border-rose-300'
+                    : 'bg-slate-50/70 border-slate-200 hover:border-blue-300 hover:bg-white'
+                }`}
+              >
+                <div className="flex items-center justify-between w-full">
+                  <span className="text-xs font-black text-slate-900">Kelas {g.kelas}</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white text-blue-700 border border-blue-100">
+                    {g.fase}
+                  </span>
+                </div>
+                <div>
+                  <div className="text-lg font-black text-blue-700">
+                    {g.students.length}{' '}
+                    <span className="text-[11px] font-bold text-slate-500">Anak</span>
+                  </div>
+                  <div className="text-[10px] text-slate-500 font-semibold truncate">
+                    {g.rombels[0]?.nama || 'Belum ada rombel'}
+                  </div>
+                  <div className="text-[10px] text-slate-400 truncate">
+                    {g.teachers[0]?.nama || g.rombels[0]?.wali_kelas_nama || 'Belum ada wali'}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -265,7 +387,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onShowToast }) =
 
       {/* Tab Content */}
       {activeTab === 'akun' && (
-        <AccountManager rombels={rombels} onShowToast={onShowToast} />
+        <AccountManager
+          rombels={rombels}
+          externalClassFilter={selectedGradeFilter}
+          onClassFilterChange={setSelectedGradeFilter}
+          onShowToast={onShowToast}
+        />
       )}
 
       {activeTab === 'rombel' && (
@@ -445,17 +572,41 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onShowToast }) =
       <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
         <span>BelajarYuk Kurikulum Merdeka • Terintegrasi Supabase & Gemini AI</span>
         <button
-          onClick={() => {
-            if (confirm('Kembalikan semua data ke pengaturan awal (Seed Data asli)?')) {
-              localDB.resetToDefaults();
-            }
-          }}
+          onClick={() => setShowResetConfirm(true)}
           className="text-xs text-slate-500 hover:text-rose-600 flex items-center gap-1 font-semibold"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Reset Data ke Bawaan (Seed Asli)
         </button>
       </div>
+
+      {/* Confirm Reset Modal */}
+      {showResetConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <h3 className="font-extrabold text-base text-slate-900">Reset Data ke Bawaan?</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Semua data akan dikembalikan ke data awal platform (lengkap dengan sekolah, admin, guru, rombel kelas 1–6, dan siswa-siswi).
+            </p>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowResetConfirm(false)}
+                className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={() => localDB.resetToDefaults()}
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold"
+              >
+                Ya, Reset Data
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Edit Profile & Background Wallpaper Modal */}
       <EditProfileModal

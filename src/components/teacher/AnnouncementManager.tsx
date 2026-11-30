@@ -12,7 +12,11 @@ interface AnnouncementManagerProps {
 
 export const AnnouncementManager: React.FC<AnnouncementManagerProps> = ({ rombels, onShowToast }) => {
   const { user } = useAuth();
-  const [announcements, setAnnouncements] = useState<Pengumuman[]>(localDB.getPengumuman());
+  const targetSchoolId = user?.school_id || 'sch-sdn01';
+  const getScopedAnnouncements = () =>
+    localDB.getPengumuman().filter((a) => (a.school_id || 'sch-sdn01') === targetSchoolId);
+
+  const [announcements, setAnnouncements] = useState<Pengumuman[]>(getScopedAnnouncements);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Form states
@@ -22,7 +26,7 @@ export const AnnouncementManager: React.FC<AnnouncementManagerProps> = ({ rombel
   const [formPrioritas, setFormPrioritas] = useState<'normal' | 'penting'>('normal');
 
   const loadData = () => {
-    setAnnouncements(localDB.getPengumuman());
+    setAnnouncements(getScopedAnnouncements());
   };
 
   useRealtimeSubscription({
@@ -33,24 +37,23 @@ export const AnnouncementManager: React.FC<AnnouncementManagerProps> = ({ rombel
   if (!user) return null;
 
   const handleDelete = (id: string) => {
-    if (confirm('Hapus pengumuman ini?')) {
-      const all = localDB.getPengumuman();
-      const updated = all.filter((a) => a.id !== id);
-      localDB.savePengumuman(updated);
-      loadData();
-      onShowToast('Pengumuman berhasil dihapus.', 'info');
-    }
+    const all = localDB.getPengumuman();
+    const updated = all.filter((a) => a.id !== id);
+    localDB.savePengumuman(updated);
+    loadData();
+    onShowToast('Pengumuman berhasil dihapus.', 'info');
   };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formJudul.trim() || !formKonten.trim()) {
-      alert('Judul dan isi pengumuman wajib diisi.');
+      onShowToast('Judul dan isi pengumuman wajib diisi.', 'error');
       return;
     }
 
     const newP: Pengumuman = {
       id: `pgm-${Date.now()}`,
+      school_id: targetSchoolId,
       rombel_id: formRombelId === 'all' ? null : formRombelId,
       pembuat_id: user.id,
       pembuat_nama: user.nama,
@@ -65,10 +68,11 @@ export const AnnouncementManager: React.FC<AnnouncementManagerProps> = ({ rombel
     all.unshift(newP);
     localDB.savePengumuman(all);
 
-    // Notify users
+    // Notify users in this school
     const notifs = localDB.getNotifikasi();
     notifs.unshift({
       id: `notif-${Date.now()}`,
+      school_id: targetSchoolId,
       user_id: 'all',
       judul: `Pengumuman: ${newP.judul}`,
       pesan: newP.konten.slice(0, 100) + '...',

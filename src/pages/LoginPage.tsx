@@ -77,25 +77,31 @@ export const LoginPage: React.FC = () => {
     }
   }, [user, navigate]);
 
+  const schoolRombels = rombels.filter((r) => (r.school_id || 'sch-sdn01') === selectedSchoolId);
+
   useEffect(() => {
     const sList = localDB.getSchools();
     setSchools(sList);
-    if (sList.length > 0) {
+    if (sList.length > 0 && !selectedSchoolId) {
       setSelectedSchoolId(activeSchoolId || sList[0].id);
     }
 
     const rList = localDB.getRombel();
     setRombels(rList);
     setAllProfiles(localDB.getProfiles());
-    if (rList.length > 0 && !regRombelId) {
-      setRegRombelId(rList[0].id);
-    }
   }, [activeSchoolId]);
+
+  useEffect(() => {
+    const filtered = rombels.filter((r) => (r.school_id || 'sch-sdn01') === selectedSchoolId);
+    if (filtered.length > 0 && !filtered.some((r) => r.id === regRombelId)) {
+      setRegRombelId(filtered[0].id);
+    }
+  }, [selectedSchoolId, rombels, regRombelId]);
 
   // Handle Rombel selection in register to auto-suggest NIS
   const handleRombelChange = (rombelId: string) => {
     setRegRombelId(rombelId);
-    const selectedR = rombels.find((r) => r.id === rombelId);
+    const selectedR = schoolRombels.find((r) => r.id === rombelId) || rombels.find((r) => r.id === rombelId);
     if (selectedR && registerRole === 'SISWA') {
       const existingInClass = allProfiles.filter(
         (p) => p.role === 'SISWA' && p.rombel_id === rombelId
@@ -202,7 +208,7 @@ export const LoginPage: React.FC = () => {
         setErrorMsg('Nomor Induk Siswa (NIS) wajib diisi.');
         return;
       }
-      const targetRombel = rombels.find((r) => r.id === regRombelId) || rombels[0];
+      const targetRombel = schoolRombels.find((r) => r.id === regRombelId) || schoolRombels[0] || rombels[0];
       setIsLoading(true);
       const res = await registerUser(
         {
@@ -232,7 +238,7 @@ export const LoginPage: React.FC = () => {
         setErrorMsg('Email pendidik wajib diisi.');
         return;
       }
-      const targetRombel = rombels.find((r) => r.id === regRombelId) || rombels[0];
+      const targetRombel = schoolRombels.find((r) => r.id === regRombelId) || schoolRombels[0] || rombels[0];
       const nip = regNisNip.trim() || `GURU${Math.floor(100 + Math.random() * 900)}`;
 
       setIsLoading(true);
@@ -663,77 +669,101 @@ export const LoginPage: React.FC = () => {
                 </form>
               )}
 
-              {/* PANDUAN MASUK AKUN & KEAMANAN SISTEM (MENGGANTIKAN 1-KLIK DEMO) */}
-              <div className="pt-5 border-t border-slate-100">
-                <div className="bg-slate-50/80 rounded-2xl p-4 border border-slate-200/80">
-                  <div className="flex items-center gap-2 mb-2 text-slate-800">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span className="text-xs font-black uppercase tracking-wider">
-                      Keamanan Akun Terproteksi (Autentikasi Sandi & PIN)
-                    </span>
+              {/* PANDUAN MASUK AKUN & KEAMANAN SISTEM (DINAMIS SESUAI SEKOLAH TERPILIH) */}
+              {(() => {
+                const activeSchoolObj = schools.find((s) => s.id === selectedSchoolId) || schools[0];
+                const schoolStudents = allProfiles.filter(
+                  (p) => p.role === 'SISWA' && (p.school_id || 'sch-sdn01') === selectedSchoolId
+                );
+                const schoolTeachers = allProfiles.filter(
+                  (p) => p.role === 'GURU' && (p.school_id || 'sch-sdn01') === selectedSchoolId
+                );
+                const schoolAdmin = allProfiles.find(
+                  (p) => p.role === 'ADMIN' && (p.school_id || 'sch-sdn01') === selectedSchoolId
+                );
+                const firstStudentNis = schoolStudents[0]?.nis_nip || '1001';
+                const lastStudentNis = schoolStudents[schoolStudents.length - 1]?.nis_nip || '6005';
+
+                return (
+                  <div className="pt-5 border-t border-slate-100">
+                    <div className="bg-slate-50/80 rounded-2xl p-4 border border-slate-200/80">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-slate-800">
+                        <div className="flex items-center gap-2">
+                          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <span className="text-xs font-black uppercase tracking-wider">
+                            Panduan Masuk Akun • {activeSchoolObj?.nama || 'Sekolah'}
+                          </span>
+                        </div>
+                        {activeSchoolObj && !activeSchoolObj.status_aktif && (
+                          <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200">
+                            Status Sekolah: Nonaktif (Uji Keamanan)
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-slate-600 leading-relaxed mb-3">
+                        Tersedia {schoolAdmin ? '1 Admin' : '0 Admin'}, {schoolTeachers.length} Guru Wali Kelas, dan {schoolStudents.length} Siswa/Siswi untuk sekolah ini. Masuk menggunakan kredensial berikut:
+                      </p>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                        <div className="bg-white p-3 rounded-xl border border-slate-200">
+                          <div className="font-bold text-blue-700 flex items-center gap-1.5 mb-1">
+                            <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
+                            <span>Siswa SD ({schoolStudents.length})</span>
+                          </div>
+                          <p className="text-[11px] text-slate-600">
+                            <strong className="text-slate-800">NIS:</strong> {firstStudentNis} s/d {lastStudentNis}
+                          </p>
+                          <p className="text-[11px] text-slate-600 mt-0.5">
+                            <strong className="text-slate-800">Sandi:</strong> <code className="bg-slate-100 px-1 py-0.5 rounded text-blue-600 font-bold">123456</code>
+                          </p>
+                        </div>
+
+                        <div className="bg-white p-3 rounded-xl border border-slate-200">
+                          <div className="font-bold text-amber-700 flex items-center gap-1.5 mb-1">
+                            <School className="w-3.5 h-3.5 text-amber-600" />
+                            <span>Guru / Wali ({schoolTeachers.length})</span>
+                          </div>
+                          <p className="text-[11px] text-slate-600 truncate" title={schoolTeachers[0]?.email}>
+                            <strong className="text-slate-800">Email:</strong> {schoolTeachers[0]?.email || '-'}
+                          </p>
+                          <p className="text-[11px] text-slate-600 mt-0.5">
+                            <strong className="text-slate-800">Sandi:</strong> <code className="bg-slate-100 px-1 py-0.5 rounded text-amber-700 font-bold">guru123</code>
+                          </p>
+                        </div>
+
+                        <div className="bg-white p-3 rounded-xl border border-slate-200">
+                          <div className="font-bold text-purple-700 flex items-center gap-1.5 mb-1">
+                            <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
+                            <span>Admin Sekolah</span>
+                          </div>
+                          <p className="text-[11px] text-slate-600 truncate" title={schoolAdmin?.email}>
+                            <strong className="text-slate-800">Email:</strong> {schoolAdmin?.email || '-'}
+                          </p>
+                          <p className="text-[11px] text-slate-600 mt-0.5">
+                            <strong className="text-slate-800">Sandi:</strong> <code className="bg-slate-100 px-1 py-0.5 rounded text-purple-700 font-bold">admin123</code>
+                          </p>
+                        </div>
+
+                        <div className="bg-white p-3 rounded-xl border border-rose-200 bg-rose-50/30">
+                          <div className="font-bold text-rose-700 flex items-center gap-1.5 mb-1">
+                            <Crown className="w-3.5 h-3.5 text-rose-600" />
+                            <span>Super Admin</span>
+                          </div>
+                          <p className="text-[11px] text-slate-600 truncate">
+                            <strong className="text-slate-800">Email:</strong> superadmin@belajaryuk.id
+                          </p>
+                          <p className="text-[11px] text-slate-600 mt-0.5">
+                            <strong className="text-slate-800">Sandi:</strong> <code className="bg-slate-100 px-1 py-0.5 rounded text-rose-700 font-bold">superadmin123</code>
+                          </p>
+                          <p className="text-[10px] text-slate-500 mt-0.5">
+                            PIN: <code className="bg-rose-100 px-1 py-0.2 rounded text-rose-800 font-bold">MERDEKA99</code>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed mb-3">
-                    Uji coba 1-klik instan telah dinonaktifkan demi menjaga integritas data setiap pengguna. Silakan masuk dengan kredensial terverifikasi berikut:
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-                    <div className="bg-white p-3 rounded-xl border border-slate-200">
-                      <div className="font-bold text-blue-700 flex items-center gap-1.5 mb-1">
-                        <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-                        <span>Siswa SD</span>
-                      </div>
-                      <p className="text-[11px] text-slate-600">
-                        <strong className="text-slate-800">NIS:</strong> 1001-1005 (Kls 1) s/d 6001-6005 (Kls 6)
-                      </p>
-                      <p className="text-[11px] text-slate-600 mt-0.5">
-                        <strong className="text-slate-800">Sandi:</strong> <code className="bg-slate-100 px-1 py-0.5 rounded text-blue-600 font-bold">123456</code>
-                      </p>
-                    </div>
-
-                    <div className="bg-white p-3 rounded-xl border border-slate-200">
-                      <div className="font-bold text-amber-700 flex items-center gap-1.5 mb-1">
-                        <School className="w-3.5 h-3.5 text-amber-600" />
-                        <span>Guru / Wali</span>
-                      </div>
-                      <p className="text-[11px] text-slate-600 truncate">
-                        <strong className="text-slate-800">Email:</strong> guru.sri@belajaryuk.id
-                      </p>
-                      <p className="text-[11px] text-slate-600 mt-0.5">
-                        <strong className="text-slate-800">Sandi:</strong> <code className="bg-slate-100 px-1 py-0.5 rounded text-amber-700 font-bold">guru123</code>
-                      </p>
-                    </div>
-
-                    <div className="bg-white p-3 rounded-xl border border-slate-200">
-                      <div className="font-bold text-purple-700 flex items-center gap-1.5 mb-1">
-                        <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
-                        <span>Admin Sekolah</span>
-                      </div>
-                      <p className="text-[11px] text-slate-600 truncate">
-                        <strong className="text-slate-800">Email:</strong> admin@belajaryuk.id
-                      </p>
-                      <p className="text-[11px] text-slate-600 mt-0.5">
-                        <strong className="text-slate-800">Sandi:</strong> <code className="bg-slate-100 px-1 py-0.5 rounded text-purple-700 font-bold">admin123</code>
-                      </p>
-                    </div>
-
-                    <div className="bg-white p-3 rounded-xl border border-rose-200 bg-rose-50/30">
-                      <div className="font-bold text-rose-700 flex items-center gap-1.5 mb-1">
-                        <Crown className="w-3.5 h-3.5 text-rose-600" />
-                        <span>Super Admin</span>
-                      </div>
-                      <p className="text-[11px] text-slate-600 truncate">
-                        <strong className="text-slate-800">Email:</strong> superadmin@belajaryuk.id
-                      </p>
-                      <p className="text-[11px] text-slate-600 mt-0.5">
-                        <strong className="text-slate-800">Sandi:</strong> <code className="bg-slate-100 px-1 py-0.5 rounded text-rose-700 font-bold">superadmin123</code>
-                      </p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">
-                        PIN: <code className="bg-rose-100 px-1 py-0.2 rounded text-rose-800 font-bold">MERDEKA99</code>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                );
+              })()}
             </div>
           )}
 
@@ -793,6 +823,30 @@ export const LoginPage: React.FC = () => {
                 </button>
               </div>
 
+              {/* School Selector for Register */}
+              {schools.length > 0 && (
+                <div className="bg-slate-50 p-3 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
+                    <School className="w-4 h-4 text-blue-600 shrink-0" />
+                    <span>Sekolah Tujuan:</span>
+                  </div>
+                  <select
+                    value={selectedSchoolId}
+                    onChange={(e) => {
+                      setSelectedSchoolId(e.target.value);
+                      setActiveSchoolId(e.target.value);
+                    }}
+                    className="bg-white border border-slate-200 text-xs font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:border-blue-500 text-slate-800"
+                  >
+                    {schools.map((sc) => (
+                      <option key={sc.id} value={sc.id}>
+                        {sc.nama} {sc.status_aktif ? '✓' : '(Nonaktif)'}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
               {/* REGISTRATION FORM */}
               <form onSubmit={handleRegisterSubmit} className="space-y-4">
                 {/* Full Name */}
@@ -827,7 +881,7 @@ export const LoginPage: React.FC = () => {
                       onChange={(e) => handleRombelChange(e.target.value)}
                       className="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:outline-none focus:border-blue-500 text-sm font-bold bg-white"
                     >
-                      {rombels.map((r) => (
+                      {schoolRombels.map((r) => (
                         <option key={r.id} value={r.id}>
                           Kelas {r.tingkat_kelas} - {r.nama} ({r.fase})
                         </option>

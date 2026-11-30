@@ -218,6 +218,259 @@ const STAFF_PROFILES: UserProfile[] = [
     total_bintang: 0,
     aktif: true,
   },
+  // ============================================================================
+  // SEKOLAH 2: SD Teladan Pelajar Pancasila (sch-teladan02)
+  // ============================================================================
+  {
+    id: 'usr-admin-2',
+    school_id: 'sch-teladan02',
+    school_nama: 'SD Teladan Pelajar Pancasila',
+    nama: 'Ibu Dr. Hj. Nuraini, M.Pd.',
+    nis_nip: 'ADMIN02',
+    email: 'admin@sdteladan.sch.id',
+    role: 'ADMIN',
+    avatar_url: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=150',
+    bg_theme: 'ocean',
+    bio: 'Kepala Sekolah & Administrator SD Teladan Pelajar Pancasila Bandung 🎓',
+    streak_hari: 18,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-t2-1',
+    school_id: 'sch-teladan02',
+    school_nama: 'SD Teladan Pelajar Pancasila',
+    nama: 'Ibu Lina Marlina, S.Pd.',
+    nis_nip: 'GURU201',
+    email: 'guru.lina@sdteladan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 1,
+    rombel_id: 'rmb-t2-1a',
+    rombel_nama: '1A (Pancasila)',
+    avatar_url: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150',
+    bg_theme: 'candy',
+    bio: 'Membimbing siswa kelas 1 dengan penuh kasih sayang dan keceriaan! 🌸',
+    streak_hari: 12,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-t2-2',
+    school_id: 'sch-teladan02',
+    school_nama: 'SD Teladan Pelajar Pancasila',
+    nama: 'Pak Hendra Wijaya, S.Pd.',
+    nis_nip: 'GURU202',
+    email: 'guru.hendra@sdteladan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 2,
+    rombel_id: 'rmb-t2-2a',
+    rombel_nama: '2A (Mandiri)',
+    avatar_url: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150',
+    bg_theme: 'nature',
+    bio: 'Melatih kemandirian dan gemar membaca anak-anak kelas 2! 📖',
+    streak_hari: 10,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-t2-3',
+    school_id: 'sch-teladan02',
+    school_nama: 'SD Teladan Pelajar Pancasila',
+    nama: 'Ibu Sari Puspita, S.Pd.',
+    nis_nip: 'GURU203',
+    email: 'guru.sari@sdteladan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 3,
+    rombel_id: 'rmb-t2-3a',
+    rombel_nama: '3A (Gotong Royong)',
+    avatar_url: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=150',
+    bg_theme: 'sunset',
+    bio: 'Membangun semangat gotong royong dan rasa ingin tahu kelas 3! 🤝',
+    streak_hari: 14,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-t2-4',
+    school_id: 'sch-teladan02',
+    school_nama: 'SD Teladan Pelajar Pancasila',
+    nama: 'Pak Dedi Kurniawan, S.Pd.',
+    nis_nip: 'GURU204',
+    email: 'guru.dedi@sdteladan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 4,
+    rombel_id: 'rmb-t2-4a',
+    rombel_nama: '4A (Kreatif)',
+    avatar_url: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150',
+    bg_theme: 'ocean',
+    bio: 'Eksplorasi proyek sains dan kreativitas pelajar Pancasila kelas 4! 🔬',
+    streak_hari: 11,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-t2-5',
+    school_id: 'sch-teladan02',
+    school_nama: 'SD Teladan Pelajar Pancasila',
+    nama: 'Ibu Yuni Astuti, M.Pd.',
+    nis_nip: 'GURU205',
+    email: 'guru.yuni@sdteladan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 5,
+    rombel_id: 'rmb-t2-5a',
+    rombel_nama: '5A (Bernalar Kritis)',
+    avatar_url: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=150',
+    bg_theme: 'cyber',
+    bio: 'Mengasah kemampuan literasi, numerasi, dan bernalar kritis kelas 5! 💡',
+    streak_hari: 15,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-t2-6',
+    school_id: 'sch-teladan02',
+    school_nama: 'SD Teladan Pelajar Pancasila',
+    nama: 'Pak Ridwan Kamiluddin, M.Pd.',
+    nis_nip: 'GURU206',
+    email: 'guru.ridwan@sdteladan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 6,
+    rombel_id: 'rmb-t2-6a',
+    rombel_nama: '6A (Berkebinekaan)',
+    avatar_url: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150',
+    bg_theme: 'rainbow',
+    bio: 'Menyiapkan siswa-siswi kelas 6 berprestasi dan berwawasan kebinekaan global! 🌍',
+    streak_hari: 19,
+    total_bintang: 0,
+    aktif: true,
+  },
+
+  // ============================================================================
+  // SEKOLAH 3: SD Cendekia Harapan Bangsa (sch-cendekia03)
+  // ============================================================================
+  {
+    id: 'usr-admin-3',
+    school_id: 'sch-cendekia03',
+    school_nama: 'SD Cendekia Harapan Bangsa',
+    nama: 'Pak Ir. H. Joko Santoso, M.Pd.',
+    nis_nip: 'ADMIN03',
+    email: 'admin@cendekiaharapan.sch.id',
+    role: 'ADMIN',
+    avatar_url: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150',
+    bg_theme: 'galaxy',
+    bio: 'Kepala Sekolah & Administrator SD Cendekia Harapan Bangsa Surabaya 🏫',
+    streak_hari: 9,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-c3-1',
+    school_id: 'sch-cendekia03',
+    school_nama: 'SD Cendekia Harapan Bangsa',
+    nama: 'Ibu Fitri Handayani, S.Pd.',
+    nis_nip: 'GURU301',
+    email: 'guru.fitri@cendekiaharapan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 1,
+    rombel_id: 'rmb-c3-1a',
+    rombel_nama: '1A (Bintang)',
+    avatar_url: 'https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=150',
+    bg_theme: 'candy',
+    bio: 'Mendampingi bintang-bintang kecil kelas 1 belajar membaca dan berhitung! ⭐',
+    streak_hari: 7,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-c3-2',
+    school_id: 'sch-cendekia03',
+    school_nama: 'SD Cendekia Harapan Bangsa',
+    nama: 'Pak Agung Prabowo, S.Pd.',
+    nis_nip: 'GURU302',
+    email: 'guru.agung@cendekiaharapan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 2,
+    rombel_id: 'rmb-c3-2a',
+    rombel_nama: '2A (Mentari)',
+    avatar_url: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150',
+    bg_theme: 'sunset',
+    bio: 'Mengajar dengan semangat mentari pagi yang cerah dan bersahabat! ☀️',
+    streak_hari: 8,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-c3-3',
+    school_id: 'sch-cendekia03',
+    school_nama: 'SD Cendekia Harapan Bangsa',
+    nama: 'Ibu Maya Kusuma, S.Pd.',
+    nis_nip: 'GURU303',
+    email: 'guru.maya@cendekiaharapan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 3,
+    rombel_id: 'rmb-c3-3a',
+    rombel_nama: '3A (Pelangi)',
+    avatar_url: 'https://images.unsplash.com/photo-1548142813-c348350df52b?w=150',
+    bg_theme: 'rainbow',
+    bio: 'Belajar penuh warna bersama siswa-siswi kelas 3 Pelangi! 🌈',
+    streak_hari: 11,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-c3-4',
+    school_id: 'sch-cendekia03',
+    school_nama: 'SD Cendekia Harapan Bangsa',
+    nama: 'Pak Arif Rahman Hakim, S.Pd.',
+    nis_nip: 'GURU304',
+    email: 'guru.arif@cendekiaharapan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 4,
+    rombel_id: 'rmb-c3-4a',
+    rombel_nama: '4A (Samudra)',
+    avatar_url: 'https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?w=150',
+    bg_theme: 'ocean',
+    bio: 'Menyelami samudra ilmu pengetahuan dan sains yang luas! 🌊',
+    streak_hari: 10,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-c3-5',
+    school_id: 'sch-cendekia03',
+    school_nama: 'SD Cendekia Harapan Bangsa',
+    nama: 'Ibu Indah Permatasari, S.Pd.',
+    nis_nip: 'GURU305',
+    email: 'guru.indah@cendekiaharapan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 5,
+    rombel_id: 'rmb-c3-5a',
+    rombel_nama: '5A (Cakrawala)',
+    avatar_url: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=150',
+    bg_theme: 'nature',
+    bio: 'Membuka cakrawala berpikir kreatif dan peduli lingkungan! 🌿',
+    streak_hari: 12,
+    total_bintang: 0,
+    aktif: true,
+  },
+  {
+    id: 'usr-guru-c3-6',
+    school_id: 'sch-cendekia03',
+    school_nama: 'SD Cendekia Harapan Bangsa',
+    nama: 'Pak Eko Wahyudi, M.Pd.',
+    nis_nip: 'GURU306',
+    email: 'guru.eko@cendekiaharapan.sch.id',
+    role: 'GURU',
+    tingkat_kelas: 6,
+    rombel_id: 'rmb-c3-6a',
+    rombel_nama: '6A (Garuda)',
+    avatar_url: 'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150',
+    bg_theme: 'cyber',
+    bio: 'Membina generasi Garuda kelas 6 yang tangguh, jujur, dan cendekia! 🦅',
+    streak_hari: 14,
+    total_bintang: 0,
+    aktif: true,
+  },
 ];
 
 // ==============================================================================
@@ -280,28 +533,143 @@ const KELAS_6_NAMES: StudentSeedSpec[] = [
 
 const THEME_OPTIONS = ['ocean', 'galaxy', 'nature', 'sunset', 'candy', 'cyber', 'rainbow'];
 
+// ==============================================================================
+// DATA SISWA & SISWI SEKOLAH 2 (SD TELADAN PELAJAR PANCASILA - BANDUNG)
+// ==============================================================================
+const TELADAN_KELAS_1: StudentSeedSpec[] = [
+  { nama: 'Asep Saepulloh', bintang: 34, streak: 5, bio: 'Senang belajar berhitung dan menggambar bersama teman!' },
+  { nama: 'Neng Intan Permata', bintang: 40, streak: 7, bio: 'Siswi rajin yang suka membaca buku cerita bergambar!' },
+  { nama: 'Rafi Pratama Putra', bintang: 29, streak: 4, bio: 'Semangat sekolah setiap pagi di SD Teladan!' },
+  { nama: 'Salsa Bila Azzahra', bintang: 45, streak: 8, bio: 'Suka bernyanyi lagu anak dan mewarnai!' },
+  { nama: 'Gilang Ramadhan', bintang: 31, streak: 5, bio: 'Ingin menjadi pilot yang pandai berhitung!' },
+];
+
+const TELADAN_KELAS_2: StudentSeedSpec[] = [
+  { nama: 'Bagas Aditya', bintang: 37, streak: 6, bio: 'Gemar belajar Matematika dan olahraga pagi!' },
+  { nama: 'Dinda Kirana Putri', bintang: 46, streak: 9, bio: 'Suka menulis cerita pendek tentang alam!' },
+  { nama: 'Farhan Maulana', bintang: 33, streak: 5, bio: 'Selalu membantu teman saat kerja kelompok!' },
+  { nama: 'Kayla Anindya', bintang: 49, streak: 10, bio: 'Pecinta tanaman hias dan buku dongeng!' },
+  { nama: 'Ilham Nugraha', bintang: 28, streak: 4, bio: 'Semangat mengejar bintang belajar!' },
+];
+
+const TELADAN_KELAS_3: StudentSeedSpec[] = [
+  { nama: 'Raka Suryana', bintang: 44, streak: 7, bio: 'Suka mengamati serangga dan tumbuhan di taman!' },
+  { nama: 'Naila Rahmawati', bintang: 52, streak: 11, bio: 'Gemar menari jaipong dan belajar bahasa!' },
+  { nama: 'Zaki Mubarik', bintang: 39, streak: 6, bio: 'Rajin mengerjakan kuis tepat waktu!' },
+  { nama: 'Aulia Putri Maharani', bintang: 51, streak: 9, bio: 'Suka membuat catatan rapi penuh warna!' },
+  { nama: 'Taufik Hidayatulloh', bintang: 41, streak: 6, bio: 'Hobi bermain bulu tangkis dan sains!' },
+];
+
+const TELADAN_KELAS_4: StudentSeedSpec[] = [
+  { nama: 'Daffa Alfarizi', bintang: 47, streak: 8, bio: 'Tertarik pada eksperimen air dan energi!' },
+  { nama: 'Syifa Nur Azizah', bintang: 56, streak: 12, bio: 'Senang berdiskusi dan mempresentasikan proyek!' },
+  { nama: 'Hafiz Ramadhan', bintang: 40, streak: 6, bio: 'Suka bangun datar dan teka-teki logika!' },
+  { nama: 'Keisha Aurelia', bintang: 53, streak: 10, bio: 'Gemar melukis pemandangan pegunungan!' },
+  { nama: 'Rendy Hermawan', bintang: 38, streak: 5, bio: 'Disiplin dan aktif di kegiatan pramuka!' },
+];
+
+const TELADAN_KELAS_5: StudentSeedSpec[] = [
+  { nama: 'Naufal Fadhilah', bintang: 60, streak: 11, bio: 'Suka belajar ekosistem dan pelestarian alam!' },
+  { nama: 'Raisa Andriana Putri', bintang: 66, streak: 14, bio: 'Juara membaca puisi dan matematika pecahan!' },
+  { nama: 'Kevan Pratama', bintang: 49, streak: 8, bio: 'Tertarik teknologi komputer dan robotika!' },
+  { nama: 'Melati Kusuma Wardani', bintang: 63, streak: 13, bio: 'Ketua piket yang peduli kebersihan kelas!' },
+  { nama: 'Aldi Taher Putra', bintang: 45, streak: 7, bio: 'Semangat berlatih soal cerita HOTS!' },
+];
+
+const TELADAN_KELAS_6: StudentSeedSpec[] = [
+  { nama: 'Farel Prayoga Putra', bintang: 70, streak: 15, bio: 'Siap menghadapi asesmen akhir dengan tekun!' },
+  { nama: 'Zahra Amelia Kartika', bintang: 74, streak: 16, bio: 'Gemar belajar astronomi dan tata surya!' },
+  { nama: 'Bintang Samudra', bintang: 64, streak: 12, bio: 'Aktif berdiskusi dan menghargai perbedaan!' },
+  { nama: 'Clarissa Oktaviani', bintang: 69, streak: 14, bio: 'Bercita-cita menjadi ilmuwan Indonesia!' },
+  { nama: 'Genta Mahesa', bintang: 61, streak: 11, bio: 'Gemar membaca sejarah perjuangan bangsa!' },
+];
+
+// ==============================================================================
+// DATA SISWA & SISWI SEKOLAH 3 (SD CENDEKIA HARAPAN BANGSA - SURABAYA)
+// ==============================================================================
+const CENDEKIA_KELAS_1: StudentSeedSpec[] = [
+  { nama: 'Arka Wijaya', bintang: 30, streak: 4, bio: 'Belajar mengenal huruf dan angka dengan ceria!' },
+  { nama: 'Cantika Dewi', bintang: 36, streak: 6, bio: 'Suka mewarnai gambar hewan dan buah!' },
+  { nama: 'Kiano Putra', bintang: 27, streak: 3, bio: 'Anak ceria kelas 1 Bintang!' },
+  { nama: 'Mikhayla Azzahra', bintang: 39, streak: 7, bio: 'Rajin membaca bersama ibu guru!' },
+  { nama: 'Rayyan Alfatih', bintang: 26, streak: 3, bio: 'Suka menyusun balok angka!' },
+];
+
+const CENDEKIA_KELAS_2: StudentSeedSpec[] = [
+  { nama: 'Danendra Pratama', bintang: 35, streak: 5, bio: 'Suka berhitung cepat dengan jari!' },
+  { nama: 'Gendis Larasati', bintang: 42, streak: 8, bio: 'Gemar membaca kisah rakyat Jawa Timur!' },
+  { nama: 'Kenzo Alvaro', bintang: 31, streak: 4, bio: 'Selalu datang tepat waktu ke sekolah!' },
+  { nama: 'Qisya Nurul Huda', bintang: 45, streak: 9, bio: 'Senang menulis kata dengan huruf tegak bersambung!' },
+  { nama: 'Zidan Permana', bintang: 29, streak: 4, bio: 'Suka bermain sepak bola dan berhitung!' },
+];
+
+const CENDEKIA_KELAS_3: StudentSeedSpec[] = [
+  { nama: 'Cakra Buana', bintang: 41, streak: 6, bio: 'Suka belajar bagian tumbuhan dan hewan!' },
+  { nama: 'Devina Anggraini', bintang: 48, streak: 9, bio: 'Aktif bertanya saat pelajaran IPAS!' },
+  { nama: 'Galih Kusumo', bintang: 36, streak: 5, bio: 'Gemar menggambar peta Nusantara!' },
+  { nama: 'Hana Khairunnisa', bintang: 46, streak: 8, bio: 'Suka menulis cerita pengalaman seru!' },
+  { nama: 'Niko Herlambang', bintang: 34, streak: 5, bio: 'Anak kreatif kelas 3 Pelangi!' },
+];
+
+const CENDEKIA_KELAS_4: StudentSeedSpec[] = [
+  { nama: 'Abimanyu Sakti', bintang: 44, streak: 7, bio: 'Suka percobaan sains perubahan wujud benda!' },
+  { nama: 'Belinda Puspitasari', bintang: 51, streak: 10, bio: 'Teliti menghitung keliling dan luas bangun!' },
+  { nama: 'Erlangga Putra', bintang: 38, streak: 5, bio: 'Suka belajar sejarah kerajaan Nusantara!' },
+  { nama: 'Fathiya Salsabila', bintang: 49, streak: 9, bio: 'Gemar berdiskusi dalam kelompok belajar!' },
+  { nama: 'Yoga Prasetiyo', bintang: 37, streak: 6, bio: 'Rajin mengumpulkan tugas tepat waktu!' },
+];
+
+const CENDEKIA_KELAS_5: StudentSeedSpec[] = [
+  { nama: 'Bima Sakti Putra', bintang: 55, streak: 10, bio: 'Pecinta lingkungan dan proyek daur ulang!' },
+  { nama: 'Cinta Rahmadani', bintang: 61, streak: 12, bio: 'Suka memecahkan soal pecahan dan persen!' },
+  { nama: 'Fikri Haikal', bintang: 43, streak: 7, bio: 'Tertarik pada teknologi digital dan sains!' },
+  { nama: 'Kirana Dewi Lestari', bintang: 57, streak: 11, bio: 'Gemar membaca ensiklopedia alam semesta!' },
+  { nama: 'Surya Darmawan', bintang: 46, streak: 7, bio: 'Kompak bersama teman kelas 5 Cakrawala!' },
+];
+
+const CENDEKIA_KELAS_6: StudentSeedSpec[] = [
+  { nama: 'Adnan Maulana', bintang: 64, streak: 13, bio: 'Siap lulus dengan nilai terbaik!' },
+  { nama: 'Alya Nabila Putri', bintang: 70, streak: 15, bio: 'Suka belajar planet dan tata surya!' },
+  { nama: 'Dionisius Bagus', bintang: 58, streak: 10, bio: 'Menjaga toleransi dan gotong royong di kelas!' },
+  { nama: 'Nadia Safitri', bintang: 66, streak: 13, bio: 'Rajin berlatih soal persiapan ujian sekolah!' },
+  { nama: 'Satria Pamungkas', bintang: 60, streak: 11, bio: 'Ketua regu pramuka kelas 6 Garuda!' },
+];
+
 const buildStudentsForClass = (
   kelas: number,
   rombelId: string,
   rombelNama: string,
-  seeds: StudentSeedSpec[]
+  seeds: StudentSeedSpec[],
+  options?: {
+    schoolId?: string;
+    schoolNama?: string;
+    idPrefix?: string;
+    nisBase?: number;
+    emailDomain?: string;
+  }
 ): UserProfile[] => {
+  const schoolId = options?.schoolId || 'sch-sdn01';
+  const schoolNama = options?.schoolNama || 'SD Negeri 01 Merdeka Mandiri';
+  const idPrefix = options?.idPrefix || 'usr-siswa';
+  const nisBase = options?.nisBase ?? kelas * 1000;
+  const emailDomain = options?.emailDomain || 'belajaryuk.local';
+
   return seeds.map((item, idx) => {
-    const nisNum = kelas * 1000 + (idx + 1); // e.g. 1001-1005, 2001-2005, ...
+    const nisNum = nisBase + (idx + 1);
     const nisStr = String(nisNum);
     return {
-      id: `usr-siswa-${kelas}-${idx + 1}`,
-      school_id: 'sch-sdn01',
-      school_nama: 'SD Negeri 01 Merdeka Mandiri',
+      id: `${idPrefix}-${kelas}-${idx + 1}`,
+      school_id: schoolId,
+      school_nama: schoolNama,
       nama: item.nama,
       nis_nip: nisStr,
-      email: `${nisStr}@belajaryuk.local`,
+      email: `${nisStr}@${emailDomain}`,
       role: 'SISWA',
       tingkat_kelas: kelas,
       rombel_id: rombelId,
       rombel_nama: rombelNama,
       avatar_url: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(
-        item.nama
+        `${schoolId}-${item.nama}`
       )}`,
       bg_theme: THEME_OPTIONS[(kelas + idx) % THEME_OPTIONS.length],
       bio: item.bio || 'Semangat belajar setiap hari di BelajarYuk!',
@@ -314,18 +682,56 @@ const buildStudentsForClass = (
 
 export const INITIAL_PROFILES: UserProfile[] = [
   ...STAFF_PROFILES,
+  // 30 Siswa & Siswi SD Negeri 01 Merdeka Mandiri (NIS: 1001-6005)
   ...buildStudentsForClass(1, 'rmb-1a', '1A (Ceria)', KELAS_1_NAMES),
   ...buildStudentsForClass(2, 'rmb-2a', '2A (Hebat)', KELAS_2_NAMES),
   ...buildStudentsForClass(3, 'rmb-3a', '3A (Kreatif)', KELAS_3_NAMES),
   ...buildStudentsForClass(4, 'rmb-4a', '4A (Pintar)', KELAS_4_NAMES),
   ...buildStudentsForClass(5, 'rmb-5a', '5A (Mandiri)', KELAS_5_NAMES),
   ...buildStudentsForClass(6, 'rmb-6a', '6A (Unggul)', KELAS_6_NAMES),
+
+  // 30 Siswa & Siswi SD Teladan Pelajar Pancasila (NIS: 2101-2605)
+  ...[
+    { k: 1, rId: 'rmb-t2-1a', rNama: '1A (Pancasila)', list: TELADAN_KELAS_1, nisBase: 2100 },
+    { k: 2, rId: 'rmb-t2-2a', rNama: '2A (Mandiri)', list: TELADAN_KELAS_2, nisBase: 2200 },
+    { k: 3, rId: 'rmb-t2-3a', rNama: '3A (Gotong Royong)', list: TELADAN_KELAS_3, nisBase: 2300 },
+    { k: 4, rId: 'rmb-t2-4a', rNama: '4A (Kreatif)', list: TELADAN_KELAS_4, nisBase: 2400 },
+    { k: 5, rId: 'rmb-t2-5a', rNama: '5A (Bernalar Kritis)', list: TELADAN_KELAS_5, nisBase: 2500 },
+    { k: 6, rId: 'rmb-t2-6a', rNama: '6A (Berkebinekaan)', list: TELADAN_KELAS_6, nisBase: 2600 },
+  ].flatMap((cfg) =>
+    buildStudentsForClass(cfg.k, cfg.rId, cfg.rNama, cfg.list, {
+      schoolId: 'sch-teladan02',
+      schoolNama: 'SD Teladan Pelajar Pancasila',
+      idPrefix: 'usr-siswa-t2',
+      nisBase: cfg.nisBase,
+      emailDomain: 'siswa.sdteladan.sch.id',
+    })
+  ),
+
+  // 30 Siswa & Siswi SD Cendekia Harapan Bangsa (NIS: 3101-3605)
+  ...[
+    { k: 1, rId: 'rmb-c3-1a', rNama: '1A (Bintang)', list: CENDEKIA_KELAS_1, nisBase: 3100 },
+    { k: 2, rId: 'rmb-c3-2a', rNama: '2A (Mentari)', list: CENDEKIA_KELAS_2, nisBase: 3200 },
+    { k: 3, rId: 'rmb-c3-3a', rNama: '3A (Pelangi)', list: CENDEKIA_KELAS_3, nisBase: 3300 },
+    { k: 4, rId: 'rmb-c3-4a', rNama: '4A (Samudra)', list: CENDEKIA_KELAS_4, nisBase: 3400 },
+    { k: 5, rId: 'rmb-c3-5a', rNama: '5A (Cakrawala)', list: CENDEKIA_KELAS_5, nisBase: 3500 },
+    { k: 6, rId: 'rmb-c3-6a', rNama: '6A (Garuda)', list: CENDEKIA_KELAS_6, nisBase: 3600 },
+  ].flatMap((cfg) =>
+    buildStudentsForClass(cfg.k, cfg.rId, cfg.rNama, cfg.list, {
+      schoolId: 'sch-cendekia03',
+      schoolNama: 'SD Cendekia Harapan Bangsa',
+      idPrefix: 'usr-siswa-c3',
+      nisBase: cfg.nisBase,
+      emailDomain: 'siswa.cendekiaharapan.sch.id',
+    })
+  ),
 ];
 
 // ==============================================================================
-// 3. 6 ROMBEL (1 PER TINGKAT KELAS 1 S/D 6, MASING-MASING 5 SISWA & 1 WALI KELAS)
+// 3. ROMBEL KELAS 1-6 UNTUK SETIAP SEKOLAH (18 ROMBEL TOTAL)
 // ==============================================================================
 export const INITIAL_ROMBEL: Rombel[] = [
+  // --- SD Negeri 01 Merdeka Mandiri (sch-sdn01) ---
   {
     id: 'rmb-1a',
     school_id: 'sch-sdn01',
@@ -390,6 +796,142 @@ export const INITIAL_ROMBEL: Rombel[] = [
     tahun_ajaran: '2024/2025',
     wali_kelas_id: 'usr-guru-6',
     wali_kelas_nama: 'Ibu Ratna Sari, M.Pd.',
+    total_siswa: 5,
+  },
+
+  // --- SD Teladan Pelajar Pancasila (sch-teladan02) ---
+  {
+    id: 'rmb-t2-1a',
+    school_id: 'sch-teladan02',
+    nama: '1A (Pancasila)',
+    tingkat_kelas: 1,
+    fase: 'Fase A',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-t2-1',
+    wali_kelas_nama: 'Ibu Lina Marlina, S.Pd.',
+    total_siswa: 5,
+  },
+  {
+    id: 'rmb-t2-2a',
+    school_id: 'sch-teladan02',
+    nama: '2A (Mandiri)',
+    tingkat_kelas: 2,
+    fase: 'Fase A',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-t2-2',
+    wali_kelas_nama: 'Pak Hendra Wijaya, S.Pd.',
+    total_siswa: 5,
+  },
+  {
+    id: 'rmb-t2-3a',
+    school_id: 'sch-teladan02',
+    nama: '3A (Gotong Royong)',
+    tingkat_kelas: 3,
+    fase: 'Fase B',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-t2-3',
+    wali_kelas_nama: 'Ibu Sari Puspita, S.Pd.',
+    total_siswa: 5,
+  },
+  {
+    id: 'rmb-t2-4a',
+    school_id: 'sch-teladan02',
+    nama: '4A (Kreatif)',
+    tingkat_kelas: 4,
+    fase: 'Fase B',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-t2-4',
+    wali_kelas_nama: 'Pak Dedi Kurniawan, S.Pd.',
+    total_siswa: 5,
+  },
+  {
+    id: 'rmb-t2-5a',
+    school_id: 'sch-teladan02',
+    nama: '5A (Bernalar Kritis)',
+    tingkat_kelas: 5,
+    fase: 'Fase C',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-t2-5',
+    wali_kelas_nama: 'Ibu Yuni Astuti, M.Pd.',
+    total_siswa: 5,
+  },
+  {
+    id: 'rmb-t2-6a',
+    school_id: 'sch-teladan02',
+    nama: '6A (Berkebinekaan)',
+    tingkat_kelas: 6,
+    fase: 'Fase C',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-t2-6',
+    wali_kelas_nama: 'Pak Ridwan Kamiluddin, M.Pd.',
+    total_siswa: 5,
+  },
+
+  // --- SD Cendekia Harapan Bangsa (sch-cendekia03) ---
+  {
+    id: 'rmb-c3-1a',
+    school_id: 'sch-cendekia03',
+    nama: '1A (Bintang)',
+    tingkat_kelas: 1,
+    fase: 'Fase A',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-c3-1',
+    wali_kelas_nama: 'Ibu Fitri Handayani, S.Pd.',
+    total_siswa: 5,
+  },
+  {
+    id: 'rmb-c3-2a',
+    school_id: 'sch-cendekia03',
+    nama: '2A (Mentari)',
+    tingkat_kelas: 2,
+    fase: 'Fase A',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-c3-2',
+    wali_kelas_nama: 'Pak Agung Prabowo, S.Pd.',
+    total_siswa: 5,
+  },
+  {
+    id: 'rmb-c3-3a',
+    school_id: 'sch-cendekia03',
+    nama: '3A (Pelangi)',
+    tingkat_kelas: 3,
+    fase: 'Fase B',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-c3-3',
+    wali_kelas_nama: 'Ibu Maya Kusuma, S.Pd.',
+    total_siswa: 5,
+  },
+  {
+    id: 'rmb-c3-4a',
+    school_id: 'sch-cendekia03',
+    nama: '4A (Samudra)',
+    tingkat_kelas: 4,
+    fase: 'Fase B',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-c3-4',
+    wali_kelas_nama: 'Pak Arif Rahman Hakim, S.Pd.',
+    total_siswa: 5,
+  },
+  {
+    id: 'rmb-c3-5a',
+    school_id: 'sch-cendekia03',
+    nama: '5A (Cakrawala)',
+    tingkat_kelas: 5,
+    fase: 'Fase C',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-c3-5',
+    wali_kelas_nama: 'Ibu Indah Permatasari, S.Pd.',
+    total_siswa: 5,
+  },
+  {
+    id: 'rmb-c3-6a',
+    school_id: 'sch-cendekia03',
+    nama: '6A (Garuda)',
+    tingkat_kelas: 6,
+    fase: 'Fase C',
+    tahun_ajaran: '2024/2025',
+    wali_kelas_id: 'usr-guru-c3-6',
+    wali_kelas_nama: 'Pak Eko Wahyudi, M.Pd.',
     total_siswa: 5,
   },
 ];
@@ -484,9 +1026,156 @@ export const INITIAL_MAPEL: MataPelajaran[] = [
 // 5. MATERI PEMBELAJARAN (SEIMBANG UNTUK SETIAP KELAS 1 S/D 6)
 // ==============================================================================
 export const INITIAL_MATERI: MateriPembelajaran[] = [
-  // --- KELAS 1 (Fase A) --- Wali: Ibu Sri Wahyuni
+  // --- SD TELADAN PELAJAR PANCASILA (sch-teladan02) ---
+  {
+    id: 'mat-t2-1-1',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-1a',
+    rombel_nama: '1A (Pancasila)',
+    mapel_id: 'mpl-pancasila',
+    mapel_nama: 'Pendidikan Pancasila',
+    guru_id: 'usr-guru-t2-1',
+    guru_nama: 'Ibu Lina Marlina, S.Pd.',
+    judul: 'Mengenal Simbol Sila Pertama sampai Kelima Pancasila',
+    topik: 'Lambang Negara Garuda Pancasila',
+    capaian_pembelajaran: 'Peserta didik mengenal simbol dan sila-sila Pancasila dalam lambang negara Garuda Pancasila.',
+    tujuan_pembelajaran: 'Siswa mampu menyebutkan simbol Bintang, Rantai, Pohon Beringin, Kepala Banteng, dan Padi Kapas.',
+    deskripsi: 'Mari kita kenali lima simbol hebat pada perisai Garuda Pancasila bersama Ibu Lina! Setiap simbol punya makna indah untuk hidup rukun.',
+    tipe_konten: 'gambar',
+    gambar_url: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=900&auto=format&fit=crop&q=80',
+    gambar_caption: 'Belajar Nilai Kebersamaan dan Simbol Pancasila',
+    urutan: 1,
+    created_at: new Date(Date.now() - 3600000 * 24 * 2).toISOString(),
+    selesai_oleh_siswa: false,
+  },
+  {
+    id: 'mat-t2-2-1',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-2a',
+    rombel_nama: '2A (Mandiri)',
+    mapel_id: 'mpl-mtk',
+    mapel_nama: 'Matematika',
+    guru_id: 'usr-guru-t2-2',
+    guru_nama: 'Pak Hendra Wijaya, S.Pd.',
+    judul: 'Mengenal Bilangan Puluhan dan Satuan sampai 100',
+    topik: 'Nilai Tempat Bilangan',
+    capaian_pembelajaran: 'Peserta didik memahami nilai tempat puluhan dan satuan pada bilangan cacah.',
+    tujuan_pembelajaran: 'Siswa mampu menguraikan bilangan dua angka menjadi puluhan dan satuan.',
+    deskripsi: 'Yuk berlatih mengelompokkan balok puluhan dan satuan bersama Pak Hendra agar makin mahir berhitung!',
+    tipe_konten: 'teks',
+    urutan: 1,
+    created_at: new Date(Date.now() - 3600000 * 24 * 2).toISOString(),
+    selesai_oleh_siswa: false,
+  },
+  {
+    id: 'mat-t2-3-1',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-3a',
+    rombel_nama: '3A (Gotong Royong)',
+    mapel_id: 'mpl-ipas',
+    mapel_nama: 'IPAS (Sains & Sosial)',
+    guru_id: 'usr-guru-t2-3',
+    guru_nama: 'Ibu Sari Puspita, S.Pd.',
+    judul: 'Siklus Hidup Makhluk Hidup di Lingkungan Sekitar',
+    topik: 'Pertumbuhan Hewan dan Tumbuhan',
+    capaian_pembelajaran: 'Peserta didik mendeskripsikan tahapan siklus hidup makhluk hidup.',
+    tujuan_pembelajaran: 'Siswa mampu mengurutkan metamorfosis kupu-kupu dan katak.',
+    deskripsi: 'Dari telur menjadi ulat, kepompong, lalu kupu-kupu indah. Ayo amati keajaiban alam!',
+    tipe_konten: 'gambar',
+    gambar_url: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=900&auto=format&fit=crop&q=80',
+    gambar_caption: 'Keanekaragaman Hayati Lingkungan Sekolah',
+    urutan: 1,
+    created_at: new Date(Date.now() - 3600000 * 24 * 2).toISOString(),
+    selesai_oleh_siswa: false,
+  },
+  {
+    id: 'mat-t2-4-1',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-4a',
+    rombel_nama: '4A (Kreatif)',
+    mapel_id: 'mpl-ipas',
+    mapel_nama: 'IPAS (Sains & Sosial)',
+    guru_id: 'usr-guru-t2-4',
+    guru_nama: 'Pak Dedi Kurniawan, S.Pd.',
+    judul: 'Gaya dan Gerak dalam Kehidupan Sehari-hari',
+    topik: 'Gaya Otot, Gesek, dan Gravitasi',
+    capaian_pembelajaran: 'Peserta didik mengidentifikasi berbagai jenis gaya dan pengaruhnya terhadap gerak benda.',
+    tujuan_pembelajaran: 'Siswa mampu memberikan contoh gaya dorong, tarik, dan gesek di sekitar sekolah.',
+    deskripsi: 'Mengapa bola yang dilempar ke atas selalu jatuh ke bawah? Mari teliti gaya gravitasi dan gaya gesek bersama Pak Dedi!',
+    tipe_konten: 'teks',
+    urutan: 1,
+    created_at: new Date(Date.now() - 3600000 * 24 * 2).toISOString(),
+    selesai_oleh_siswa: false,
+  },
+  {
+    id: 'mat-t2-5-1',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-5a',
+    rombel_nama: '5A (Bernalar Kritis)',
+    mapel_id: 'mpl-mtk',
+    mapel_nama: 'Matematika',
+    guru_id: 'usr-guru-t2-5',
+    guru_nama: 'Ibu Yuni Astuti, M.Pd.',
+    judul: 'Perbandingan Pecahan, Desimal, dan Persen',
+    topik: 'Bilangan Pecahan Kontekstual',
+    capaian_pembelajaran: 'Peserta didik dapat membandingkan dan mengurutkan pecahan, desimal, serta persen.',
+    tujuan_pembelajaran: 'Siswa mampu mengubah pecahan sederhana menjadi bentuk persen.',
+    deskripsi: 'Pecahan 1/2 sama dengan 50% dan 0,5. Ayo latih kemampuan numerasi kita dengan soal cerita sehari-hari!',
+    tipe_konten: 'teks',
+    urutan: 1,
+    created_at: new Date(Date.now() - 3600000 * 24 * 2).toISOString(),
+    selesai_oleh_siswa: false,
+  },
+  {
+    id: 'mat-t2-6-1',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-6a',
+    rombel_nama: '6A (Berkebinekaan)',
+    mapel_id: 'mpl-pancasila',
+    mapel_nama: 'Pendidikan Pancasila',
+    guru_id: 'usr-guru-t2-6',
+    guru_nama: 'Pak Ridwan Kamiluddin, M.Pd.',
+    judul: 'Menjaga Persatuan dalam Kebinekaan Global',
+    topik: 'Bhinneka Tunggal Ika',
+    capaian_pembelajaran: 'Peserta didik menghargai keragaman budaya daerah dan menerapkannya dalam interaksi sehari-hari.',
+    tujuan_pembelajaran: 'Siswa mampu menyajikan contoh kerja sama antar pelajar dari berbagai latar belakang.',
+    deskripsi: 'Perbedaan suku, bahasa, dan budaya adalah kekayaan bangsa Indonesia yang harus kita jaga bersama.',
+    tipe_konten: 'teks',
+    urutan: 1,
+    created_at: new Date(Date.now() - 3600000 * 24 * 2).toISOString(),
+    selesai_oleh_siswa: false,
+  },
+  // --- SD CENDEKIA HARAPAN BANGSA (sch-cendekia03) ---
+  ...[
+    { k: 1, rId: 'rmb-c3-1a', rNama: '1A (Bintang)', gId: 'usr-guru-c3-1', gNama: 'Ibu Fitri Handayani, S.Pd.', mplId: 'mpl-bindo', mplNama: 'Bahasa Indonesia', judul: 'Mengenal Huruf dan Membaca Kata Sederhana', topik: 'Literasi Awal Kelas 1' },
+    { k: 2, rId: 'rmb-c3-2a', rNama: '2A (Mentari)', gId: 'usr-guru-c3-2', gNama: 'Pak Agung Prabowo, S.Pd.', mplId: 'mpl-mtk', mplNama: 'Matematika', judul: 'Operasi Penjumlahan Bilangan Dua Angka', topik: 'Penjumlahan Tanpa Menyimpan' },
+    { k: 3, rId: 'rmb-c3-3a', rNama: '3A (Pelangi)', gId: 'usr-guru-c3-3', gNama: 'Ibu Maya Kusuma, S.Pd.', mplId: 'mpl-ipas', mplNama: 'IPAS (Sains & Sosial)', judul: 'Mengenal Denah Ruang dan Arah Mata Angin', topik: 'Lingkungan Sekitar Kita' },
+    { k: 4, rId: 'rmb-c3-4a', rNama: '4A (Samudra)', gId: 'usr-guru-c3-4', gNama: 'Pak Arif Rahman Hakim, S.Pd.', mplId: 'mpl-ipas', mplNama: 'IPAS (Sains & Sosial)', judul: 'Sumber Energi Terbarukan dan Manfaatnya', topik: 'Transformasi Energi' },
+    { k: 5, rId: 'rmb-c3-5a', rNama: '5A (Cakrawala)', gId: 'usr-guru-c3-5', gNama: 'Ibu Indah Permatasari, S.Pd.', mplId: 'mpl-bindo', mplNama: 'Bahasa Indonesia', judul: 'Menemukan Ide Pokok dalam Paragraf Bacaan', topik: 'Membaca Pemahaman' },
+    { k: 6, rId: 'rmb-c3-6a', rNama: '6A (Garuda)', gId: 'usr-guru-c3-6', gNama: 'Pak Eko Wahyudi, M.Pd.', mplId: 'mpl-ipas', mplNama: 'IPAS (Sains & Sosial)', judul: 'Rotasi dan Revolusi Bumi Serta Akibatnya', topik: 'Bumi dan Antariksa' },
+  ].map((item, idx) => ({
+    id: `mat-c3-${item.k}-1`,
+    school_id: 'sch-cendekia03',
+    rombel_id: item.rId,
+    rombel_nama: item.rNama,
+    mapel_id: item.mplId,
+    mapel_nama: item.mplNama,
+    guru_id: item.gId,
+    guru_nama: item.gNama,
+    judul: item.judul,
+    topik: item.topik,
+    capaian_pembelajaran: `Capaian Pembelajaran Kurikulum Merdeka Kelas ${item.k} - ${item.mplNama}.`,
+    tujuan_pembelajaran: `Siswa Kelas ${item.k} memahami konsep utama ${item.topik} dengan baik.`,
+    deskripsi: `Materi pembelajaran interaktif ${item.judul} untuk siswa-siswi ${item.rNama}.`,
+    tipe_konten: 'teks' as const,
+    urutan: idx + 1,
+    created_at: new Date(Date.now() - 3600000 * 24 * 3).toISOString(),
+    selesai_oleh_siswa: false,
+  })),
+  // --- KELAS 1 (Fase A) --- Wali: Ibu Sri Wahyuni (sch-sdn01)
   {
     id: 'mat-1-1',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-1a',
     rombel_nama: '1A (Ceria)',
     mapel_id: 'mpl-mtk',
@@ -511,6 +1200,7 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
   },
   {
     id: 'mat-1-2',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-1a',
     rombel_nama: '1A (Ceria)',
     mapel_id: 'mpl-bindo',
@@ -534,6 +1224,7 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
   // --- KELAS 2 (Fase A) --- Wali: Ibu Nurul Hidayah
   {
     id: 'mat-2-1',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-2a',
     rombel_nama: '2A (Hebat)',
     mapel_id: 'mpl-mtk',
@@ -557,6 +1248,7 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
   },
   {
     id: 'mat-2-2',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-2a',
     rombel_nama: '2A (Hebat)',
     mapel_id: 'mpl-pancasila',
@@ -579,6 +1271,7 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
   // --- KELAS 3 (Fase B) --- Wali: Pak Ahmad Fauzi
   {
     id: 'mat-3-1',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-3a',
     rombel_nama: '3A (Kreatif)',
     mapel_id: 'mpl-ipas',
@@ -602,6 +1295,7 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
   },
   {
     id: 'mat-3-2',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-3a',
     rombel_nama: '3A (Kreatif)',
     mapel_id: 'mpl-bindo',
@@ -625,6 +1319,7 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
   // --- KELAS 4 (Fase B) --- Wali: Ibu Dewi Sartika
   {
     id: 'mat-4-1',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-4a',
     rombel_nama: '4A (Pintar)',
     mapel_id: 'mpl-ipas',
@@ -648,6 +1343,7 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
   },
   {
     id: 'mat-4-2',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-4a',
     rombel_nama: '4A (Pintar)',
     mapel_id: 'mpl-mtk',
@@ -671,6 +1367,7 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
   // --- KELAS 5 (Fase C) --- Wali: Pak Bambang Pamungkas
   {
     id: 'mat-5-1',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-5a',
     rombel_nama: '5A (Mandiri)',
     mapel_id: 'mpl-ipas',
@@ -694,6 +1391,7 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
   },
   {
     id: 'mat-5-2',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-5a',
     rombel_nama: '5A (Mandiri)',
     mapel_id: 'mpl-mtk',
@@ -717,6 +1415,7 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
   // --- KELAS 6 (Fase C) --- Wali: Ibu Ratna Sari
   {
     id: 'mat-6-1',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-6a',
     rombel_nama: '6A (Unggul)',
     mapel_id: 'mpl-ipas',
@@ -741,6 +1440,7 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
   },
   {
     id: 'mat-6-2',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-6a',
     rombel_nama: '6A (Unggul)',
     mapel_id: 'mpl-pancasila',
@@ -768,9 +1468,240 @@ export const INITIAL_MATERI: MateriPembelajaran[] = [
 // 6. TUGAS & KUIS INTERAKTIF (SEIMBANG UNTUK SETIAP KELAS 1 S/D 6)
 // ==============================================================================
 export const INITIAL_TUGAS: Tugas[] = [
+  // --- SD TELADAN PELAJAR PANCASILA (sch-teladan02) ---
+  {
+    id: 'tug-t2-1',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-1a',
+    rombel_nama: '1A (Pancasila)',
+    mapel_id: 'mpl-pancasila',
+    mapel_nama: 'Pendidikan Pancasila',
+    guru_id: 'usr-guru-t2-1',
+    guru_nama: 'Ibu Lina Marlina, S.Pd.',
+    judul: 'Kuis Ceria: Lambang Sila Pancasila',
+    instruksi: 'Pilih simbol Pancasila yang sesuai dengan bunyi silanya ya!',
+    deadline: new Date(Date.now() + 3600000 * 24 * 4).toISOString(),
+    nilai_maksimal: 100,
+    tipe_pengumpulan: 'in_app',
+    is_ai_generated: false,
+    created_at: new Date(Date.now() - 3600000 * 24 * 1).toISOString(),
+    soal_list: [
+      {
+        id: 'soal-t2-1-1',
+        tugas_id: 'tug-t2-1',
+        nomor: 1,
+        tipe: 'pilihan_ganda',
+        pertanyaan: 'Simbol sila pertama Pancasila (Ketuhanan Yang Maha Esa) adalah ...',
+        pilihan: ['A. Bintang', 'B. Pohon Beringin', 'C. Padi dan Kapas'],
+        kunci_jawaban: 'A. Bintang',
+        pembahasan: 'Bintang emas melambangkan cahaya kerohanian dari Tuhan Yang Maha Esa.',
+        skor_bobot: 50,
+      },
+      {
+        id: 'soal-t2-1-2',
+        tugas_id: 'tug-t2-1',
+        nomor: 2,
+        tipe: 'pilihan_ganda',
+        pertanyaan: 'Sikap saling membantu teman yang sedang kesulitan sesuai dengan nilai ...',
+        pilihan: ['A. Bermusuhan', 'B. Gotong royong', 'C. Bermalas-malasan'],
+        kunci_jawaban: 'B. Gotong royong',
+        pembahasan: 'Gotong royong merupakan ciri khas Pelajar Pancasila yang gemar menolong.',
+        skor_bobot: 50,
+      },
+    ],
+  },
+  {
+    id: 'tug-t2-2',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-2a',
+    rombel_nama: '2A (Mandiri)',
+    mapel_id: 'mpl-mtk',
+    mapel_nama: 'Matematika',
+    guru_id: 'usr-guru-t2-2',
+    guru_nama: 'Pak Hendra Wijaya, S.Pd.',
+    judul: 'Kuis Nilai Tempat Puluhan & Satuan Kelas 2',
+    instruksi: 'Pilih nilai tempat angka yang tepat ya!',
+    deadline: new Date(Date.now() + 3600000 * 24 * 4).toISOString(),
+    nilai_maksimal: 100,
+    tipe_pengumpulan: 'in_app',
+    is_ai_generated: false,
+    created_at: new Date(Date.now() - 3600000 * 24 * 1).toISOString(),
+    soal_list: [
+      {
+        id: 'soal-t2-2-1',
+        tugas_id: 'tug-t2-2',
+        nomor: 1,
+        tipe: 'pilihan_ganda',
+        pertanyaan: 'Angka 6 pada bilangan 64 menempati nilai tempat ...',
+        pilihan: ['A. Satuan', 'B. Puluhan', 'C. Ratusan'],
+        kunci_jawaban: 'B. Puluhan',
+        pembahasan: 'Pada bilangan 64, angka 6 bernilai 60 sehingga menempati posisi puluhan.',
+        skor_bobot: 100,
+      },
+    ],
+  },
+  {
+    id: 'tug-t2-3',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-3a',
+    rombel_nama: '3A (Gotong Royong)',
+    mapel_id: 'mpl-ipas',
+    mapel_nama: 'IPAS (Sains & Sosial)',
+    guru_id: 'usr-guru-t2-3',
+    guru_nama: 'Ibu Sari Puspita, S.Pd.',
+    judul: 'Latihan Siklus Hidup & Metamorfosis',
+    instruksi: 'Jawab pertanyaan tentang daur hidup hewan di bawah ini.',
+    deadline: new Date(Date.now() + 3600000 * 24 * 4).toISOString(),
+    nilai_maksimal: 100,
+    tipe_pengumpulan: 'in_app',
+    is_ai_generated: false,
+    created_at: new Date(Date.now() - 3600000 * 24 * 1).toISOString(),
+    soal_list: [
+      {
+        id: 'soal-t2-3-1',
+        tugas_id: 'tug-t2-3',
+        nomor: 1,
+        tipe: 'pilihan_ganda',
+        pertanyaan: 'Tahap sebelum kupu-kupu dewasa pada metamorfosis sempurna disebut ...',
+        pilihan: ['A. Telur', 'B. Larva', 'C. Kepompong (Pupa)'],
+        kunci_jawaban: 'C. Kepompong (Pupa)',
+        pembahasan: 'Urutan kupu-kupu adalah telur -> ulat -> kepompong -> kupu-kupu.',
+        skor_bobot: 100,
+      },
+    ],
+  },
+  {
+    id: 'tug-t2-4',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-4a',
+    rombel_nama: '4A (Kreatif)',
+    mapel_id: 'mpl-ipas',
+    mapel_nama: 'IPAS (Sains & Sosial)',
+    guru_id: 'usr-guru-t2-4',
+    guru_nama: 'Pak Dedi Kurniawan, S.Pd.',
+    judul: 'Evaluasi Gaya & Gerak Benda',
+    instruksi: 'Tentukan jenis gaya yang bekerja pada peristiwa berikut.',
+    deadline: new Date(Date.now() + 3600000 * 24 * 4).toISOString(),
+    nilai_maksimal: 100,
+    tipe_pengumpulan: 'in_app',
+    is_ai_generated: false,
+    created_at: new Date(Date.now() - 3600000 * 24 * 1).toISOString(),
+    soal_list: [
+      {
+        id: 'soal-t2-4-1',
+        tugas_id: 'tug-t2-4',
+        nomor: 1,
+        tipe: 'pilihan_ganda',
+        pertanyaan: 'Gaya yang menyebabkan buah mangga jatuh ke tanah adalah ...',
+        pilihan: ['A. Gaya Magnet', 'B. Gaya Gravitasi', 'C. Gaya Pegas'],
+        kunci_jawaban: 'B. Gaya Gravitasi',
+        pembahasan: 'Gaya gravitasi menarik benda menuju pusat bumi.',
+        skor_bobot: 100,
+      },
+    ],
+  },
+  {
+    id: 'tug-t2-5',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-5a',
+    rombel_nama: '5A (Bernalar Kritis)',
+    mapel_id: 'mpl-mtk',
+    mapel_nama: 'Matematika',
+    guru_id: 'usr-guru-t2-5',
+    guru_nama: 'Ibu Yuni Astuti, M.Pd.',
+    judul: 'Tantangan Pecahan & Persen Kelas 5',
+    instruksi: 'Hitunglah konversi pecahan ke persen dengan cermat.',
+    deadline: new Date(Date.now() + 3600000 * 24 * 4).toISOString(),
+    nilai_maksimal: 100,
+    tipe_pengumpulan: 'in_app',
+    is_ai_generated: false,
+    created_at: new Date(Date.now() - 3600000 * 24 * 1).toISOString(),
+    soal_list: [
+      {
+        id: 'soal-t2-5-1',
+        tugas_id: 'tug-t2-5',
+        nomor: 1,
+        tipe: 'pilihan_ganda',
+        pertanyaan: 'Bentuk persen dari pecahan 3/4 adalah ...',
+        pilihan: ['A. 50%', 'B. 75%', 'C. 80%'],
+        kunci_jawaban: 'B. 75%',
+        pembahasan: '3/4 x 100% = 75%.',
+        skor_bobot: 100,
+      },
+    ],
+  },
+  {
+    id: 'tug-t2-6',
+    school_id: 'sch-teladan02',
+    rombel_id: 'rmb-t2-6a',
+    rombel_nama: '6A (Berkebinekaan)',
+    mapel_id: 'mpl-pancasila',
+    mapel_nama: 'Pendidikan Pancasila',
+    guru_id: 'usr-guru-t2-6',
+    guru_nama: 'Pak Ridwan Kamiluddin, M.Pd.',
+    judul: 'Asesmen Persatuan & Bhinneka Tunggal Ika',
+    instruksi: 'Jawablah pertanyaan mengenai sikap menghargai keberagaman.',
+    deadline: new Date(Date.now() + 3600000 * 24 * 4).toISOString(),
+    nilai_maksimal: 100,
+    tipe_pengumpulan: 'in_app',
+    is_ai_generated: false,
+    created_at: new Date(Date.now() - 3600000 * 24 * 1).toISOString(),
+    soal_list: [
+      {
+        id: 'soal-t2-6-1',
+        tugas_id: 'tug-t2-6',
+        nomor: 1,
+        tipe: 'pilihan_ganda',
+        pertanyaan: 'Semboyan Bhinneka Tunggal Ika mengandung makna ...',
+        pilihan: ['A. Berbeda-beda tetapi tetap satu jua', 'B. Sama rata sama rasa', 'C. Bersatu dalam satu bahasa daerah saja'],
+        kunci_jawaban: 'A. Berbeda-beda tetapi tetap satu jua',
+        pembahasan: 'Walau beragam suku dan budaya, kita tetap satu bangsa Indonesia.',
+        skor_bobot: 100,
+      },
+    ],
+  },
+  // --- SD CENDEKIA HARAPAN BANGSA (sch-cendekia03) ---
+  ...[
+    { k: 1, rId: 'rmb-c3-1a', rNama: '1A (Bintang)', gId: 'usr-guru-c3-1', gNama: 'Ibu Fitri Handayani, S.Pd.', mplId: 'mpl-bindo', mplNama: 'Bahasa Indonesia', judul: 'Kuis Mengenal Huruf Vokal Kelas 1', tanya: 'Huruf vokal pada kata "BUKU" adalah ...', opsi: ['A. B dan K', 'B. U', 'C. B dan U'], kunci: 'B. U' },
+    { k: 2, rId: 'rmb-c3-2a', rNama: '2A (Mentari)', gId: 'usr-guru-c3-2', gNama: 'Pak Agung Prabowo, S.Pd.', mplId: 'mpl-mtk', mplNama: 'Matematika', judul: 'Kuis Penjumlahan Cepat Kelas 2', tanya: 'Hasil dari 22 + 16 adalah ...', opsi: ['A. 36', 'B. 38', 'C. 40'], kunci: 'B. 38' },
+    { k: 3, rId: 'rmb-c3-3a', rNama: '3A (Pelangi)', gId: 'usr-guru-c3-3', gNama: 'Ibu Maya Kusuma, S.Pd.', mplId: 'mpl-ipas', mplNama: 'IPAS (Sains & Sosial)', judul: 'Latihan Arah Mata Angin Kelas 3', tanya: 'Matahari terbit dari sebelah ...', opsi: ['A. Barat', 'B. Utara', 'C. Timur'], kunci: 'C. Timur' },
+    { k: 4, rId: 'rmb-c3-4a', rNama: '4A (Samudra)', gId: 'usr-guru-c3-4', gNama: 'Pak Arif Rahman Hakim, S.Pd.', mplId: 'mpl-ipas', mplNama: 'IPAS (Sains & Sosial)', judul: 'Kuis Energi Terbarukan Kelas 4', tanya: 'Panel surya mengubah energi cahaya matahari menjadi ...', opsi: ['A. Energi listrik', 'B. Energi bunyi', 'C. Energi nuklir'], kunci: 'A. Energi listrik' },
+    { k: 5, rId: 'rmb-c3-5a', rNama: '5A (Cakrawala)', gId: 'usr-guru-c3-5', gNama: 'Ibu Indah Permatasari, S.Pd.', mplId: 'mpl-bindo', mplNama: 'Bahasa Indonesia', judul: 'Evaluasi Ide Pokok Paragraf Kelas 5', tanya: 'Kalimat yang berisi gagasan utama paragraf disebut ...', opsi: ['A. Kalimat penjelas', 'B. Kalimat utama', 'C. Kalimat tanya'], kunci: 'B. Kalimat utama' },
+    { k: 6, rId: 'rmb-c3-6a', rNama: '6A (Garuda)', gId: 'usr-guru-c3-6', gNama: 'Pak Eko Wahyudi, M.Pd.', mplId: 'mpl-ipas', mplNama: 'IPAS (Sains & Sosial)', judul: 'Kuis Rotasi & Revolusi Bumi Kelas 6', tanya: 'Peristiwa siang dan malam terjadi akibat ...', opsi: ['A. Rotasi Bumi', 'B. Revolusi Bulan', 'C. Gerhana Matahari'], kunci: 'A. Rotasi Bumi' },
+  ].map((item) => ({
+    id: `tug-c3-${item.k}`,
+    school_id: 'sch-cendekia03',
+    rombel_id: item.rId,
+    rombel_nama: item.rNama,
+    mapel_id: item.mplId,
+    mapel_nama: item.mplNama,
+    guru_id: item.gId,
+    guru_nama: item.gNama,
+    judul: item.judul,
+    instruksi: 'Pilihlah jawaban yang paling tepat.',
+    deadline: new Date(Date.now() + 3600000 * 24 * 5).toISOString(),
+    nilai_maksimal: 100,
+    tipe_pengumpulan: 'in_app' as const,
+    is_ai_generated: false,
+    created_at: new Date(Date.now() - 3600000 * 24 * 2).toISOString(),
+    soal_list: [
+      {
+        id: `soal-c3-${item.k}-1`,
+        tugas_id: `tug-c3-${item.k}`,
+        nomor: 1,
+        tipe: 'pilihan_ganda' as const,
+        pertanyaan: item.tanya,
+        pilihan: item.opsi,
+        kunci_jawaban: item.kunci,
+        pembahasan: `Jawaban yang benar adalah ${item.kunci}.`,
+        skor_bobot: 100,
+      },
+    ],
+  })),
   // --- KELAS 1 (Tugas 1) ---
   {
     id: 'tug-1',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-1a',
     rombel_nama: '1A (Ceria)',
     mapel_id: 'mpl-mtk',
@@ -813,6 +1744,7 @@ export const INITIAL_TUGAS: Tugas[] = [
   // --- KELAS 2 (Tugas 2) ---
   {
     id: 'tug-2',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-2a',
     rombel_nama: '2A (Hebat)',
     mapel_id: 'mpl-mtk',
@@ -855,6 +1787,7 @@ export const INITIAL_TUGAS: Tugas[] = [
   // --- KELAS 3 (Tugas 3) ---
   {
     id: 'tug-3',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-3a',
     rombel_nama: '3A (Kreatif)',
     mapel_id: 'mpl-ipas',
@@ -897,6 +1830,7 @@ export const INITIAL_TUGAS: Tugas[] = [
   // --- KELAS 4 (Tugas 4) ---
   {
     id: 'tug-4',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-4a',
     rombel_nama: '4A (Pintar)',
     mapel_id: 'mpl-ipas',
@@ -939,6 +1873,7 @@ export const INITIAL_TUGAS: Tugas[] = [
   // --- KELAS 5 (Tugas 5) ---
   {
     id: 'tug-5',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-5a',
     rombel_nama: '5A (Mandiri)',
     mapel_id: 'mpl-ipas',
@@ -986,6 +1921,7 @@ export const INITIAL_TUGAS: Tugas[] = [
   // --- KELAS 6 (Tugas 6) ---
   {
     id: 'tug-6',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-6a',
     rombel_nama: '6A (Unggul)',
     mapel_id: 'mpl-ipas',
@@ -1030,9 +1966,85 @@ export const INITIAL_TUGAS: Tugas[] = [
 // 7. PENGUMPULAN & PENILAIAN SEIMBANG (SETIAP GURU KELAS 1-6 PUNYA DATA & ANTRIAN NILAI)
 // ==============================================================================
 export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
+  // --- SD TELADAN PELAJAR PANCASILA (sch-teladan02) ---
+  {
+    id: 'sub-t2-1',
+    school_id: 'sch-teladan02',
+    tugas_id: 'tug-t2-1',
+    tugas_judul: 'Kuis Ceria: Lambang Sila Pancasila',
+    siswa_id: 'usr-siswa-t2-1-1',
+    siswa_nama: 'Asep Saepulloh',
+    siswa_nis: '2101',
+    tingkat_kelas: 1,
+    jawaban_teks: { 'soal-t2-1-1': 'A. Bintang', 'soal-t2-1-2': 'B. Gotong royong' },
+    nilai: 100,
+    kategori_nilai: 'Sangat Mahir',
+    bintang: 3,
+    feedback: 'Pintar sekali Asep! Pemahamanmu tentang lambang Pancasila sudah sangat bagus!',
+    status: 'sudah_dinilai',
+    submitted_at: new Date(Date.now() - 3600000 * 10).toISOString(),
+    graded_at: new Date(Date.now() - 3600000 * 8).toISOString(),
+  },
+  ...[
+    { k: 1, tugasId: 'tug-t2-1', judul: 'Kuis Ceria: Lambang Sila Pancasila', siswaId: 'usr-siswa-t2-1-2', nama: 'Neng Intan Permata', nis: '2102', status: 'terkumpul' as const, nilai: null },
+    { k: 2, tugasId: 'tug-t2-2', judul: 'Kuis Nilai Tempat Puluhan & Satuan Kelas 2', siswaId: 'usr-siswa-t2-2-1', nama: 'Bagas Aditya', nis: '2201', status: 'sudah_dinilai' as const, nilai: 100 },
+    { k: 2, tugasId: 'tug-t2-2', judul: 'Kuis Nilai Tempat Puluhan & Satuan Kelas 2', siswaId: 'usr-siswa-t2-2-2', nama: 'Dinda Kirana Putri', nis: '2202', status: 'terkumpul' as const, nilai: null },
+    { k: 3, tugasId: 'tug-t2-3', judul: 'Latihan Siklus Hidup & Metamorfosis', siswaId: 'usr-siswa-t2-3-1', nama: 'Raka Suryana', nis: '2301', status: 'sudah_dinilai' as const, nilai: 95 },
+    { k: 3, tugasId: 'tug-t2-3', judul: 'Latihan Siklus Hidup & Metamorfosis', siswaId: 'usr-siswa-t2-3-2', nama: 'Naila Rahmawati', nis: '2302', status: 'terkumpul' as const, nilai: null },
+    { k: 4, tugasId: 'tug-t2-4', judul: 'Evaluasi Gaya & Gerak Benda', siswaId: 'usr-siswa-t2-4-1', nama: 'Daffa Alfarizi', nis: '2401', status: 'sudah_dinilai' as const, nilai: 90 },
+    { k: 4, tugasId: 'tug-t2-4', judul: 'Evaluasi Gaya & Gerak Benda', siswaId: 'usr-siswa-t2-4-2', nama: 'Syifa Nur Azizah', nis: '2402', status: 'terkumpul' as const, nilai: null },
+    { k: 5, tugasId: 'tug-t2-5', judul: 'Tantangan Pecahan & Persen Kelas 5', siswaId: 'usr-siswa-t2-5-1', nama: 'Naufal Fadhilah', nis: '2501', status: 'sudah_dinilai' as const, nilai: 100 },
+    { k: 5, tugasId: 'tug-t2-5', judul: 'Tantangan Pecahan & Persen Kelas 5', siswaId: 'usr-siswa-t2-5-2', nama: 'Raisa Andriana Putri', nis: '2502', status: 'terkumpul' as const, nilai: null },
+    { k: 6, tugasId: 'tug-t2-6', judul: 'Asesmen Persatuan & Bhinneka Tunggal Ika', siswaId: 'usr-siswa-t2-6-1', nama: 'Farel Prayoga Putra', nis: '2601', status: 'sudah_dinilai' as const, nilai: 100 },
+    { k: 6, tugasId: 'tug-t2-6', judul: 'Asesmen Persatuan & Bhinneka Tunggal Ika', siswaId: 'usr-siswa-t2-6-2', nama: 'Zahra Amelia Kartika', nis: '2602', status: 'terkumpul' as const, nilai: null },
+  ].map((s) => ({
+    id: `sub-t2-${s.k}-${s.nis}`,
+    school_id: 'sch-teladan02',
+    tugas_id: s.tugasId,
+    tugas_judul: s.judul,
+    siswa_id: s.siswaId,
+    siswa_nama: s.nama,
+    siswa_nis: s.nis,
+    tingkat_kelas: s.k,
+    jawaban_teks: {},
+    nilai: s.nilai,
+    kategori_nilai: s.nilai ? 'Sangat Mahir' : null,
+    bintang: s.nilai ? 3 : null,
+    feedback: s.nilai ? `Bagus sekali ${s.nama.split(' ')[0]}! Terus pertahankan semangat belajarmu!` : undefined,
+    status: s.status,
+    submitted_at: new Date(Date.now() - 3600000 * 6).toISOString(),
+    graded_at: s.nilai ? new Date(Date.now() - 3600000 * 4).toISOString() : undefined,
+  })),
+  // --- SD CENDEKIA HARAPAN BANGSA (sch-cendekia03) ---
+  ...[
+    { k: 1, tugasId: 'tug-c3-1', judul: 'Kuis Mengenal Huruf Vokal Kelas 1', siswaId: 'usr-siswa-c3-1-1', nama: 'Arka Wijaya', nis: '3101' },
+    { k: 2, tugasId: 'tug-c3-2', judul: 'Kuis Penjumlahan Cepat Kelas 2', siswaId: 'usr-siswa-c3-2-1', nama: 'Danendra Pratama', nis: '3201' },
+    { k: 3, tugasId: 'tug-c3-3', judul: 'Latihan Arah Mata Angin Kelas 3', siswaId: 'usr-siswa-c3-3-1', nama: 'Cakra Buana', nis: '3301' },
+    { k: 4, tugasId: 'tug-c3-4', judul: 'Kuis Energi Terbarukan Kelas 4', siswaId: 'usr-siswa-c3-4-1', nama: 'Abimanyu Sakti', nis: '3401' },
+    { k: 5, tugasId: 'tug-c3-5', judul: 'Evaluasi Ide Pokok Paragraf Kelas 5', siswaId: 'usr-siswa-c3-5-1', nama: 'Bima Sakti Putra', nis: '3501' },
+    { k: 6, tugasId: 'tug-c3-6', judul: 'Kuis Rotasi & Revolusi Bumi Kelas 6', siswaId: 'usr-siswa-c3-6-1', nama: 'Adnan Maulana', nis: '3601' },
+  ].map((s) => ({
+    id: `sub-c3-${s.k}-${s.nis}`,
+    school_id: 'sch-cendekia03',
+    tugas_id: s.tugasId,
+    tugas_judul: s.judul,
+    siswa_id: s.siswaId,
+    siswa_nama: s.nama,
+    siswa_nis: s.nis,
+    tingkat_kelas: s.k,
+    jawaban_teks: {},
+    nilai: 95,
+    kategori_nilai: 'Sangat Mahir',
+    bintang: 3,
+    feedback: `Kerja bagus ${s.nama.split(' ')[0]}! Jawabanmu sangat teliti!`,
+    status: 'sudah_dinilai' as const,
+    submitted_at: new Date(Date.now() - 3600000 * 12).toISOString(),
+    graded_at: new Date(Date.now() - 3600000 * 10).toISOString(),
+  })),
   // --- KELAS 1 (Tugas 1) ---
   {
     id: 'sub-1-1',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-1',
     tugas_judul: 'Kuis Ceria: Menghitung Buah Kesukaan',
     siswa_id: 'usr-siswa-1-1',
@@ -1051,6 +2063,7 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
   // Siti Aisyah: Perlu dinilai oleh Guru 1 (Ibu Sri)
   {
     id: 'sub-1-2',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-1',
     tugas_judul: 'Kuis Ceria: Menghitung Buah Kesukaan',
     siswa_id: 'usr-siswa-1-2',
@@ -1069,6 +2082,7 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
   // --- KELAS 2 (Tugas 2) ---
   {
     id: 'sub-2-1',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-2',
     tugas_judul: 'Latihan Penjumlahan Bersusun & Nilai Tempat',
     siswa_id: 'usr-siswa-2-1',
@@ -1087,6 +2101,7 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
   // Nadia Zahra: Perlu dinilai oleh Guru 2 (Ibu Nurul)
   {
     id: 'sub-2-2',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-2',
     tugas_judul: 'Latihan Penjumlahan Bersusun & Nilai Tempat',
     siswa_id: 'usr-siswa-2-2',
@@ -1105,6 +2120,7 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
   // --- KELAS 3 (Tugas 3) ---
   {
     id: 'sub-3-1',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-3',
     tugas_judul: 'Latihan IPAS: Bagian Tubuh Tumbuhan & Fungsinya',
     siswa_id: 'usr-siswa-3-1',
@@ -1123,6 +2139,7 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
   // Dayu Wijaya: Perlu dinilai oleh Guru 3 (Pak Ahmad)
   {
     id: 'sub-3-2',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-3',
     tugas_judul: 'Latihan IPAS: Bagian Tubuh Tumbuhan & Fungsinya',
     siswa_id: 'usr-siswa-3-2',
@@ -1141,6 +2158,7 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
   // --- KELAS 4 (Tugas 4) ---
   {
     id: 'sub-4-1',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-4',
     tugas_judul: 'Eksplorasi Sains: Wujud Zat dan Sifat Perubahannya',
     siswa_id: 'usr-siswa-4-1',
@@ -1159,6 +2177,7 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
   // Aisyah Bella: Perlu dinilai oleh Guru 4 (Ibu Dewi)
   {
     id: 'sub-4-2',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-4',
     tugas_judul: 'Eksplorasi Sains: Wujud Zat dan Sifat Perubahannya',
     siswa_id: 'usr-siswa-4-2',
@@ -1177,6 +2196,7 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
   // --- KELAS 5 (Tugas 5) ---
   {
     id: 'sub-5-1',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-5',
     tugas_judul: 'Tantangan Ekosistem: Analisis Rantai Makanan Sawah',
     siswa_id: 'usr-siswa-5-1',
@@ -1195,6 +2215,7 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
   // Udin Setiawan: Perlu dinilai oleh Guru 5 (Pak Bambang)
   {
     id: 'sub-5-2',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-5',
     tugas_judul: 'Tantangan Ekosistem: Analisis Rantai Makanan Sawah',
     siswa_id: 'usr-siswa-5-2',
@@ -1213,6 +2234,7 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
   // --- KELAS 6 (Tugas 6) ---
   {
     id: 'sub-6-1',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-6',
     tugas_judul: 'Kuis Penjelajah Tata Surya & Karakteristik Planet',
     siswa_id: 'usr-siswa-6-1',
@@ -1231,6 +2253,7 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
   // Tiara Maharani: Perlu dinilai oleh Guru 6 (Ibu Ratna)
   {
     id: 'sub-6-2',
+    school_id: 'sch-sdn01',
     tugas_id: 'tug-6',
     tugas_judul: 'Kuis Penjelajah Tata Surya & Karakteristik Planet',
     siswa_id: 'usr-siswa-6-2',
@@ -1253,7 +2276,8 @@ export const INITIAL_PENGUMPULAN: Pengumpulan[] = [
 export const INITIAL_PENGUMUMAN: Pengumuman[] = [
   {
     id: 'pgm-all-1',
-    rombel_id: null, // Semua warga sekolah
+    school_id: 'sch-sdn01',
+    rombel_id: null, // Semua warga sekolah SDN 01
     pembuat_id: 'usr-admin-1',
     pembuat_nama: 'Pak Rudi Hartono, M.Pd.',
     pembuat_role: 'ADMIN',
@@ -1263,7 +2287,20 @@ export const INITIAL_PENGUMUMAN: Pengumuman[] = [
     created_at: new Date(Date.now() - 3600000 * 24 * 7).toISOString(),
   },
   {
+    id: 'pgm-t2-all',
+    school_id: 'sch-teladan02',
+    rombel_id: null,
+    pembuat_id: 'usr-admin-2',
+    pembuat_nama: 'Ibu Dr. Hj. Nuraini, M.Pd.',
+    pembuat_role: 'ADMIN',
+    judul: 'Selamat Datang Warga Belajar SD Teladan Pelajar Pancasila!',
+    konten: 'Seluruh Bapak/Ibu Guru dan siswa-siswi kelas 1–6 kini dapat mengakses materi, jadwal kelas, dan kuis interaktif secara terpusat melalui BelajarYuk.',
+    prioritas: 'penting',
+    created_at: new Date(Date.now() - 3600000 * 24 * 5).toISOString(),
+  },
+  {
     id: 'pgm-1a',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-1a',
     pembuat_id: 'usr-guru-1',
     pembuat_nama: 'Ibu Sri Wahyuni, S.Pd.',
@@ -1275,6 +2312,7 @@ export const INITIAL_PENGUMUMAN: Pengumuman[] = [
   },
   {
     id: 'pgm-2a',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-2a',
     pembuat_id: 'usr-guru-2',
     pembuat_nama: 'Ibu Nurul Hidayah, S.Pd.',
@@ -1286,6 +2324,7 @@ export const INITIAL_PENGUMUMAN: Pengumuman[] = [
   },
   {
     id: 'pgm-3a',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-3a',
     pembuat_id: 'usr-guru-3',
     pembuat_nama: 'Pak Ahmad Fauzi, S.Pd.',
@@ -1297,6 +2336,7 @@ export const INITIAL_PENGUMUMAN: Pengumuman[] = [
   },
   {
     id: 'pgm-4a',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-4a',
     pembuat_id: 'usr-guru-4',
     pembuat_nama: 'Ibu Dewi Sartika, S.Pd.',
@@ -1308,6 +2348,7 @@ export const INITIAL_PENGUMUMAN: Pengumuman[] = [
   },
   {
     id: 'pgm-5a',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-5a',
     pembuat_id: 'usr-guru-5',
     pembuat_nama: 'Pak Bambang Pamungkas, S.Pd.',
@@ -1319,6 +2360,7 @@ export const INITIAL_PENGUMUMAN: Pengumuman[] = [
   },
   {
     id: 'pgm-6a',
+    school_id: 'sch-sdn01',
     rombel_id: 'rmb-6a',
     pembuat_id: 'usr-guru-6',
     pembuat_nama: 'Ibu Ratna Sari, M.Pd.',
@@ -1336,6 +2378,7 @@ export const INITIAL_PENGUMUMAN: Pengumuman[] = [
 export const INITIAL_NOTIFIKASI: Notifikasi[] = [
   {
     id: 'notif-1',
+    school_id: 'sch-sdn01',
     user_id: 'usr-siswa-1-1',
     judul: 'Nilai Kuis Menghitung Sudah Keluar! ⭐⭐⭐',
     pesan: 'Ibu Guru Sri telah memberikan nilai 100 dan 3 bintang untuk kuis berhitungmu! Luar biasa!',
@@ -1346,6 +2389,7 @@ export const INITIAL_NOTIFIKASI: Notifikasi[] = [
   },
   {
     id: 'notif-2',
+    school_id: 'sch-sdn01',
     user_id: 'usr-guru-1',
     judul: 'Tugas Masuk dari Siti Aisyah',
     pesan: 'Siti Aisyah telah mengumpulkan Kuis Ceria: Menghitung Buah Kesukaan dan menunggu penilaian.',
@@ -1356,6 +2400,7 @@ export const INITIAL_NOTIFIKASI: Notifikasi[] = [
   },
   {
     id: 'notif-3',
+    school_id: 'sch-sdn01',
     user_id: 'usr-guru-2',
     judul: 'Tugas Masuk dari Nadia Zahra',
     pesan: 'Nadia Zahra telah mengumpulkan Latihan Penjumlahan Bersusun & Nilai Tempat.',
@@ -1366,6 +2411,7 @@ export const INITIAL_NOTIFIKASI: Notifikasi[] = [
   },
   {
     id: 'notif-4',
+    school_id: 'sch-sdn01',
     user_id: 'all',
     judul: 'Pengumuman Resmi Sekolah 📢',
     pesan: 'Pak Rudi Hartono mengunggah pengumuman baru untuk seluruh siswa dan guru.',
@@ -1612,17 +2658,28 @@ export const INITIAL_AUDIT_LOGS: AuditLog[] = [
   },
   {
     id: 'log-3',
-    school_id: 'sch-sdn01',
-    school_nama: 'SD Negeri 01 Merdeka Mandiri',
+    school_id: 'sch-teladan02',
+    school_nama: 'SD Teladan Pelajar Pancasila',
     user_id: 'usr-superadmin-1',
     user_nama: 'Mas Eko Prasetyo, M.Kom.',
     user_role: 'SUPER_ADMIN',
-    aksi: 'TAMBAH_SEKOLAH',
-    deskripsi: 'Mendaftarkan lisensi sekolah baru: SD Teladan Pelajar Pancasila.',
-    created_at: new Date(Date.now() - 3600000 * 24).toISOString(),
+    aksi: 'PROVISION_SEKOLAH',
+    deskripsi: 'Melengkapi akun Admin, 6 Guru Wali Kelas, dan 30 Siswa/Siswi untuk SD Teladan Pelajar Pancasila.',
+    created_at: new Date(Date.now() - 3600000 * 12).toISOString(),
   },
   {
     id: 'log-4',
+    school_id: 'sch-cendekia03',
+    school_nama: 'SD Cendekia Harapan Bangsa',
+    user_id: 'usr-superadmin-1',
+    user_nama: 'Mas Eko Prasetyo, M.Kom.',
+    user_role: 'SUPER_ADMIN',
+    aksi: 'PROVISION_SEKOLAH',
+    deskripsi: 'Melengkapi akun Admin, 6 Guru Wali Kelas, dan 30 Siswa/Siswi untuk SD Cendekia Harapan Bangsa (Status Sekolah: Nonaktif).',
+    created_at: new Date(Date.now() - 3600000 * 18).toISOString(),
+  },
+  {
+    id: 'log-5',
     school_id: 'sch-sdn01',
     school_nama: 'SD Negeri 01 Merdeka Mandiri',
     user_id: 'usr-guru-3',

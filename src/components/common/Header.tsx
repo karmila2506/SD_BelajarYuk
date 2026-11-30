@@ -37,22 +37,35 @@ export const Header: React.FC<HeaderProps> = ({ onShowToast }) => {
 
   const loadNotifications = () => {
     if (!user) return;
+    const targetSchoolId = user.school_id || 'sch-sdn01';
     const all = localDB.getNotifikasi();
-    const myNotifs = all.filter((n) => n.user_id === user.id || n.user_id === 'all');
+    const myNotifs = all.filter(
+      (n) =>
+        n.user_id === user.id ||
+        (n.user_id === 'all' && (n.school_id || 'sch-sdn01') === targetSchoolId)
+    );
     setNotifications(myNotifs);
   };
 
   useEffect(() => {
     loadNotifications();
-    const rombels = localDB.getRombel();
+    if (!user || user.role === 'SUPER_ADMIN') {
+      setSelectedRombel(null);
+      return;
+    }
+    const targetSchoolId = user.school_id || 'sch-sdn01';
+    const rombels = localDB
+      .getRombel()
+      .filter((r) => (r.school_id || 'sch-sdn01') === targetSchoolId);
+
     if (user?.rombel_id) {
       const myR = rombels.find((r) => r.id === user.rombel_id);
-      setSelectedRombel(myR || rombels[0]);
+      setSelectedRombel(myR || rombels[0] || null);
     } else if (user?.role === 'GURU') {
       const myR = rombels.find((r) => r.wali_kelas_id === user.id);
-      setSelectedRombel(myR || rombels[0]);
+      setSelectedRombel(myR || rombels[0] || null);
     } else {
-      setSelectedRombel(rombels[0]);
+      setSelectedRombel(rombels[0] || null);
     }
   }, [user]);
 
@@ -60,7 +73,12 @@ export const Header: React.FC<HeaderProps> = ({ onShowToast }) => {
   useRealtimeSubscription({
     table: 'notifikasi',
     onInsert: (newNotif) => {
-      if (user && (newNotif.user_id === user.id || newNotif.user_id === 'all')) {
+      if (
+        user &&
+        (newNotif.user_id === user.id ||
+          (newNotif.user_id === 'all' &&
+            (newNotif.school_id || 'sch-sdn01') === (user.school_id || 'sch-sdn01')))
+      ) {
         onShowToast(`🔔 ${newNotif.judul}`, 'info');
       }
     },
@@ -99,8 +117,10 @@ export const Header: React.FC<HeaderProps> = ({ onShowToast }) => {
                 <span className="text-xl font-extrabold tracking-tight text-slate-900">
                   Belajar<span className="text-blue-600">Yuk</span>
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 uppercase">
-                  SD Merdeka
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 uppercase max-w-[160px] truncate">
+                  {user.role === 'SUPER_ADMIN'
+                    ? 'Multi-Sekolah'
+                    : user.school_nama || 'SD Merdeka'}
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 font-medium">Portal E-Learning Ceria Kelas 1 - 6</p>

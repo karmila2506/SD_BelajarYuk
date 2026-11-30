@@ -25,8 +25,12 @@ export const ClassChatModal: React.FC<ClassChatModalProps> = ({ isOpen, onClose,
   }, [rombel]);
 
   const accessibleRombels = React.useMemo(() => {
-    const all = localDB.getRombel();
     if (!user) return [];
+    const targetSchoolId = user.school_id || 'sch-sdn01';
+    const all = localDB
+      .getRombel()
+      .filter((r) => user.role === 'SUPER_ADMIN' || (r.school_id || 'sch-sdn01') === targetSchoolId);
+
     if (user.role === 'SISWA') {
       return all.filter((r) => r.id === user.rombel_id);
     }
@@ -80,6 +84,7 @@ export const ClassChatModal: React.FC<ClassChatModalProps> = ({ isOpen, onClose,
 
     const newMsg: PesanChat = {
       id: `chat-${Date.now()}`,
+      school_id: user.school_id || currentRombel.school_id || 'sch-sdn01',
       rombel_id: currentRombel.id,
       sender_id: user.id,
       sender_nama: user.nama,

@@ -65,25 +65,32 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ onShowToast 
 
   const loadData = () => {
     if (!user) return;
+    const targetSchoolId = user.school_id || 'sch-sdn01';
+
     const allMapel = localDB.getMapel();
-    // Filter mapel suitable for this grade
+    // Filter mapel suitable for this school & grade
     const filteredMapel = allMapel.filter((m) => {
+      if (m.school_id && m.school_id !== targetSchoolId) return false;
       if (tingkatKelas <= 2) return m.fase_tersedia !== 'FASE_B_C';
       return true;
     });
     setMapelList(filteredMapel);
 
-    // Filter materi for this student's class
+    // Filter materi for this student's school & class
     const allMateri = localDB.getMateri();
     const myMateri = allMateri.filter(
-      (m) => !user.rombel_id || m.rombel_id === user.rombel_id
+      (m) =>
+        (m.school_id || 'sch-sdn01') === targetSchoolId &&
+        (!user.rombel_id || m.rombel_id === user.rombel_id)
     );
     setMateriList(myMateri);
 
-    // Filter tugas for this student's class
+    // Filter tugas for this student's school & class
     const allTugas = localDB.getTugas();
     const myTugas = allTugas.filter(
-      (t) => !user.rombel_id || t.rombel_id === user.rombel_id
+      (t) =>
+        (t.school_id || 'sch-sdn01') === targetSchoolId &&
+        (!user.rombel_id || t.rombel_id === user.rombel_id)
     );
     setTugasList(myTugas);
 
@@ -93,7 +100,15 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ onShowToast 
     setPengumpulanList(myPengumpulan);
 
     setLencanaList(localDB.getLencana());
-    setPengumumanList(localDB.getPengumuman());
+
+    // Filter announcements strictly by school_id and student's rombel_id (or school-wide null)
+    const allPengumuman = localDB.getPengumuman();
+    const myPengumuman = allPengumuman.filter(
+      (p) =>
+        (p.school_id || 'sch-sdn01') === targetSchoolId &&
+        (!p.rombel_id || p.rombel_id === user.rombel_id)
+    );
+    setPengumumanList(myPengumuman);
   };
 
   useEffect(() => {

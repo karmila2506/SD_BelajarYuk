@@ -92,8 +92,92 @@ if (typeof window !== 'undefined') {
   });
 }
 
-// Current dataset version: multi-tenant schools, superadmin, audit logs, and in-app doc reader
-const CURRENT_DATASET_VERSION = 'v8_sd_in_app_doc_reader';
+// Current dataset version: multi-tenant schools with synced grade levels (1-6), rombels, teachers, and students
+const CURRENT_DATASET_VERSION = 'v10_synced_grades_and_students';
+
+const SEED_PROFILE_IDS = new Set(INITIAL_PROFILES.map((p) => p.id));
+const SEED_SCHOOL_IDS = new Set(INITIAL_SCHOOLS.map((s) => s.id));
+const SEED_ROMBEL_IDS = new Set(INITIAL_ROMBEL.map((r) => r.id));
+const SEED_MATERI_IDS = new Set(INITIAL_MATERI.map((m) => m.id));
+const SEED_TUGAS_IDS = new Set(INITIAL_TUGAS.map((t) => t.id));
+const SEED_PENGUMPULAN_IDS = new Set(INITIAL_PENGUMPULAN.map((p) => p.id));
+
+function syncProfilesAndRombelsRaw(
+  rawProfiles: UserProfile[],
+  rawRombels: Rombel[],
+  rawSchools: School[]
+): { profiles: UserProfile[]; rombels: Rombel[] } {
+  const schoolMap = new Map(rawSchools.map((s) => [s.id, s]));
+  const rombelMap = new Map(rawRombels.map((r) => [r.id, r]));
+
+  // 1. Sync each profile's tingkat_kelas, rombel_id, rombel_nama, and school_nama with their Rombel & School
+  const syncedProfiles = rawProfiles.map((p) => {
+    const pSchoolId = p.school_id || 'sch-sdn01';
+    const sc = schoolMap.get(pSchoolId);
+    let next = {
+      ...p,
+      school_id: p.role === 'SUPER_ADMIN' ? p.school_id : pSchoolId,
+      school_nama: sc ? sc.nama : p.school_nama,
+    };
+
+    if (p.role === 'SISWA' || p.role === 'GURU') {
+      let matchedRombel = next.rombel_id ? rombelMap.get(next.rombel_id) : undefined;
+      // Ensure matchedRombel belongs to the same school
+      if (matchedRombel && (matchedRombel.school_id || 'sch-sdn01') !== pSchoolId) {
+        matchedRombel = undefined;
+      }
+      // Fallback: match by tingkat_kelas within the same school
+      if (!matchedRombel && next.tingkat_kelas) {
+        matchedRombel = rawRombels.find(
+          (r) => (r.school_id || 'sch-sdn01') === pSchoolId && r.tingkat_kelas === next.tingkat_kelas
+        );
+      }
+      if (matchedRombel) {
+        next = {
+          ...next,
+          rombel_id: matchedRombel.id,
+          rombel_nama: matchedRombel.nama,
+          tingkat_kelas: matchedRombel.tingkat_kelas,
+        };
+      }
+    }
+    return next;
+  });
+
+  // 2. Sync each rombel's total_siswa and wali_kelas_nama from syncedProfiles
+  const profileMap = new Map(syncedProfiles.map((p) => [p.id, p]));
+  const syncedRombels = rawRombels.map((r) => {
+    const rSchoolId = r.school_id || 'sch-sdn01';
+    const studentCount = syncedProfiles.filter(
+      (p) =>
+        p.role === 'SISWA' &&
+        (p.school_id || 'sch-sdn01') === rSchoolId &&
+        p.rombel_id === r.id
+    ).length;
+    const wali = r.wali_kelas_id ? profileMap.get(r.wali_kelas_id) : undefined;
+    return {
+      ...r,
+      school_id: rSchoolId,
+      total_siswa: studentCount,
+      wali_kelas_nama: wali ? wali.nama : r.wali_kelas_nama,
+    };
+  });
+
+  return { profiles: syncedProfiles, rombels: syncedRombels };
+}
+
+function mergeById<T extends { id: string }>(seeds: T[], existingRaw: string | null, seedIds: Set<string>): T[] {
+  let custom: T[] = [];
+  try {
+    const parsed = existingRaw ? JSON.parse(existingRaw) : [];
+    if (Array.isArray(parsed)) {
+      custom = parsed.filter((item: T) => item && item.id && !seedIds.has(item.id));
+    }
+  } catch {
+    custom = [];
+  }
+  return [...seeds, ...custom];
+}
 
 function checkAndAutoMigrateData() {
   try {
@@ -101,43 +185,33 @@ function checkAndAutoMigrateData() {
     const existingProfilesRaw = localStorage.getItem('belajaryuk_profiles');
     const existingProfiles = existingProfilesRaw ? JSON.parse(existingProfilesRaw) : [];
 
-    // Migrate if version doesn't match or profiles array is empty/invalid
-    if (existingVersion !== CURRENT_DATASET_VERSION || !Array.isArray(existingProfiles) || existingProfiles.length < 30) {
-      // Preserve any custom user-registered profiles that don't start with usr-siswa- or usr-guru- or usr-admin- or usr-superadmin-
-      const customCreatedUsers: UserProfile[] = Array.isArray(existingProfiles)
-        ? existingProfiles.filter(
-            (p: UserProfile) =>
-              p &&
-              p.id &&
-              !p.id.startsWith('usr-superadmin-') &&
-              !p.id.startsWith('usr-admin-') &&
-              !p.id.startsWith('usr-guru-') &&
-              !p.id.startsWith('usr-siswa-')
-          )
-        : [];
+    // Migrate if version doesn't match or profiles array is incomplete
+    if (existingVersion !== CURRENT_DATASET_VERSION || !Array.isArray(existingProfiles) || existingProfiles.length < 90) {
+      const mergedSchools = mergeById(INITIAL_SCHOOLS, localStorage.getItem('belajaryuk_schools'), SEED_SCHOOL_IDS);
+      const mergedRombels = mergeById(INITIAL_ROMBEL, localStorage.getItem('belajaryuk_rombel'), SEED_ROMBEL_IDS);
+      const mergedProfiles = mergeById(INITIAL_PROFILES, existingProfilesRaw, SEED_PROFILE_IDS);
+      const mergedMateri = mergeById(INITIAL_MATERI, localStorage.getItem('belajaryuk_materi'), SEED_MATERI_IDS);
+      const mergedTugas = mergeById(INITIAL_TUGAS, localStorage.getItem('belajaryuk_tugas'), SEED_TUGAS_IDS);
+      const mergedPengumpulan = mergeById(
+        INITIAL_PENGUMPULAN,
+        localStorage.getItem('belajaryuk_pengumpulan'),
+        SEED_PENGUMPULAN_IDS
+      );
 
-      const mergedProfiles = [...INITIAL_PROFILES, ...customCreatedUsers];
+      const { profiles: syncedProfiles, rombels: syncedRombels } = syncProfilesAndRombelsRaw(
+        mergedProfiles,
+        mergedRombels,
+        mergedSchools
+      );
 
-      localStorage.setItem('belajaryuk_schools', JSON.stringify(INITIAL_SCHOOLS));
+      localStorage.setItem('belajaryuk_schools', JSON.stringify(mergedSchools));
       localStorage.setItem('belajaryuk_audit_logs', JSON.stringify(INITIAL_AUDIT_LOGS));
-      localStorage.setItem('belajaryuk_profiles', JSON.stringify(mergedProfiles));
-      localStorage.setItem('belajaryuk_rombel', JSON.stringify(INITIAL_ROMBEL));
+      localStorage.setItem('belajaryuk_profiles', JSON.stringify(syncedProfiles));
+      localStorage.setItem('belajaryuk_rombel', JSON.stringify(syncedRombels));
       localStorage.setItem('belajaryuk_mapel', JSON.stringify(INITIAL_MAPEL));
-      // Preserve any custom user-uploaded materi (e.g. uploaded documents)
-      const existingMateriRaw = localStorage.getItem('belajaryuk_materi');
-      let customMateri: any[] = [];
-      try {
-        const parsedMateri = existingMateriRaw ? JSON.parse(existingMateriRaw) : [];
-        if (Array.isArray(parsedMateri)) {
-          customMateri = parsedMateri.filter((m: any) => m && m.id && !m.id.startsWith('mat-'));
-        }
-      } catch {
-        customMateri = [];
-      }
-      const mergedMateri = [...INITIAL_MATERI, ...customMateri];
       localStorage.setItem('belajaryuk_materi', JSON.stringify(mergedMateri));
-      localStorage.setItem('belajaryuk_tugas', JSON.stringify(INITIAL_TUGAS));
-      localStorage.setItem('belajaryuk_pengumpulan', JSON.stringify(INITIAL_PENGUMPULAN));
+      localStorage.setItem('belajaryuk_tugas', JSON.stringify(mergedTugas));
+      localStorage.setItem('belajaryuk_pengumpulan', JSON.stringify(mergedPengumpulan));
       localStorage.setItem('belajaryuk_pengumuman', JSON.stringify(INITIAL_PENGUMUMAN));
       localStorage.setItem('belajaryuk_notifikasi', JSON.stringify(INITIAL_NOTIFIKASI));
       localStorage.setItem('belajaryuk_chat', JSON.stringify(INITIAL_CHAT));
@@ -175,16 +249,26 @@ export const localDB = {
     return loadStorage<UserProfile[]>('profiles', INITIAL_PROFILES);
   },
   saveProfiles(data: UserProfile[]) {
-    saveStorage('profiles', data);
-    realtimeHub.notify('profiles', 'UPDATE', data);
+    const rombels = loadStorage<Rombel[]>('rombel', INITIAL_ROMBEL);
+    const schools = loadStorage<School[]>('schools', INITIAL_SCHOOLS);
+    const { profiles: syncedProfiles, rombels: syncedRombels } = syncProfilesAndRombelsRaw(data, rombels, schools);
+    saveStorage('profiles', syncedProfiles);
+    saveStorage('rombel', syncedRombels);
+    realtimeHub.notify('profiles', 'UPDATE', syncedProfiles);
+    realtimeHub.notify('rombel', 'UPDATE', syncedRombels);
   },
 
   getRombel(): Rombel[] {
     return loadStorage<Rombel[]>('rombel', INITIAL_ROMBEL);
   },
   saveRombel(data: Rombel[]) {
-    saveStorage('rombel', data);
-    realtimeHub.notify('rombel', 'UPDATE', data);
+    const profiles = loadStorage<UserProfile[]>('profiles', INITIAL_PROFILES);
+    const schools = loadStorage<School[]>('schools', INITIAL_SCHOOLS);
+    const { profiles: syncedProfiles, rombels: syncedRombels } = syncProfilesAndRombelsRaw(profiles, data, schools);
+    saveStorage('rombel', syncedRombels);
+    saveStorage('profiles', syncedProfiles);
+    realtimeHub.notify('rombel', 'UPDATE', syncedRombels);
+    realtimeHub.notify('profiles', 'UPDATE', syncedProfiles);
   },
 
   getMapel(): MataPelajaran[] {
@@ -266,7 +350,153 @@ export const localDB = {
     saveStorage('schools', data);
     realtimeHub.notify('schools', 'UPDATE', data);
   },
-  createSchool(schoolData: Omit<School, 'id' | 'created_at'>): School {
+  provisionMissingGradesForSchool(
+    schoolId: string,
+    schoolName?: string,
+    tahunAjaran = '2024/2025'
+  ): { addedRombels: number; addedTeachers: number; addedStudents: number } {
+    const schools = this.getSchools();
+    const sc = schools.find((s) => s.id === schoolId);
+    const resolvedSchoolName = schoolName || sc?.nama || 'Sekolah Dasar';
+    const currentRombels = this.getRombel();
+    const currentProfiles = this.getProfiles();
+
+    const rombelNames = ['1A (Ceria)', '2A (Hebat)', '3A (Kreatif)', '4A (Pintar)', '5A (Mandiri)', '6A (Unggul)'];
+    const starterTeacherNames = [
+      'Ibu Sari Kartika, S.Pd.',
+      'Pak Budi Santosa, S.Pd.',
+      'Ibu Dewi Lestari, S.Pd.',
+      'Pak Andi Wijaya, S.Pd.',
+      'Ibu Rina Amelia, S.Pd.',
+      'Pak Hendro Pratama, M.Pd.',
+    ];
+    const starterStudentNames: string[][] = [
+      ['Anisa Putri', 'Bagas Pratama', 'Cinta Kirana'],
+      ['Daffa Maulana', 'Elsa Rahmawati', 'Fajar Nugraha'],
+      ['Gita Permata', 'Hafiz Ramadhan', 'Intan Safira'],
+      ['Joko Susilo', 'Keysha Azzahra', 'Luthfi Hakim'],
+      ['Maya Anggraini', 'Naufal Akbar', 'Olivia Maharani'],
+      ['Putra Mahendra', 'Qisya Nurul', 'Raka Aditya'],
+    ];
+
+    const newRombels = [...currentRombels];
+    const newProfiles = [...currentProfiles];
+    let addedRombels = 0;
+    let addedTeachers = 0;
+    let addedStudents = 0;
+    const ts = Date.now();
+    const slug = schoolId.replace(/[^a-z0-9]/gi, '').slice(-6);
+
+    for (let kelas = 1; kelas <= 6; kelas++) {
+      let rombel = newRombels.find(
+        (r) => (r.school_id || 'sch-sdn01') === schoolId && r.tingkat_kelas === kelas
+      );
+
+      let teacher = newProfiles.find(
+        (p) =>
+          p.role === 'GURU' &&
+          (p.school_id || 'sch-sdn01') === schoolId &&
+          (p.tingkat_kelas === kelas || (rombel && p.rombel_id === rombel.id))
+      );
+
+      if (!rombel) {
+        const rombelId = `rmb-${slug}-${kelas}a-${ts}`;
+        const fase = kelas <= 2 ? 'Fase A' : kelas <= 4 ? 'Fase B' : 'Fase C';
+        const rNama = rombelNames[kelas - 1];
+        if (!teacher) {
+          const teacherId = `usr-guru-${slug}-${kelas}-${ts}`;
+          const nip = `G${slug.toUpperCase().slice(0, 3)}${kelas}01`;
+          teacher = {
+            id: teacherId,
+            school_id: schoolId,
+            school_nama: resolvedSchoolName,
+            nama: starterTeacherNames[kelas - 1],
+            nis_nip: nip,
+            email: `guru.kls${kelas}.${slug}@belajaryuk.id`,
+            role: 'GURU',
+            tingkat_kelas: kelas,
+            rombel_id: rombelId,
+            rombel_nama: rNama,
+            avatar_url: `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(`${schoolId}-guru-${kelas}`)}`,
+            streak_hari: 5,
+            total_bintang: 0,
+            aktif: true,
+          };
+          newProfiles.push(teacher);
+          addedTeachers++;
+        }
+
+        rombel = {
+          id: rombelId,
+          school_id: schoolId,
+          nama: rNama,
+          tingkat_kelas: kelas,
+          fase,
+          tahun_ajaran: tahunAjaran,
+          wali_kelas_id: teacher.id,
+          wali_kelas_nama: teacher.nama,
+          total_siswa: 0,
+        };
+        newRombels.push(rombel);
+        addedRombels++;
+      }
+
+      // Check existing students in this grade/rombel
+      const existingStudents = newProfiles.filter(
+        (p) =>
+          p.role === 'SISWA' &&
+          (p.school_id || 'sch-sdn01') === schoolId &&
+          (p.rombel_id === rombel!.id || p.tingkat_kelas === kelas)
+      );
+
+      if (existingStudents.length === 0) {
+        const names = starterStudentNames[kelas - 1];
+        names.forEach((studentName, idx) => {
+          const nis = `${slug.slice(-2)}${kelas}0${idx + 1}`;
+          const uniqueNis = newProfiles.some(
+            (p) => (p.school_id || 'sch-sdn01') === schoolId && p.nis_nip === nis
+          )
+            ? `${kelas}${Math.floor(100 + Math.random() * 899)}${idx}`
+            : nis;
+          newProfiles.push({
+            id: `usr-siswa-${slug}-${kelas}-${idx + 1}-${ts}`,
+            school_id: schoolId,
+            school_nama: resolvedSchoolName,
+            nama: studentName,
+            nis_nip: uniqueNis,
+            email: `${uniqueNis}@siswa.${slug}.belajaryuk.id`,
+            role: 'SISWA',
+            tingkat_kelas: rombel!.tingkat_kelas,
+            rombel_id: rombel!.id,
+            rombel_nama: rombel!.nama,
+            avatar_url: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(`${schoolId}-${studentName}`)}`,
+            bg_theme: ['ocean', 'candy', 'nature'][idx % 3],
+            bio: `Siswa Kelas ${rombel!.tingkat_kelas} di ${resolvedSchoolName}`,
+            streak_hari: 3 + idx,
+            total_bintang: 20 + idx * 5,
+            aktif: true,
+          });
+          addedStudents++;
+        });
+      }
+    }
+
+    const { profiles: syncedProfiles, rombels: syncedRombels } = syncProfilesAndRombelsRaw(
+      newProfiles,
+      newRombels,
+      schools
+    );
+    saveStorage('rombel', syncedRombels);
+    saveStorage('profiles', syncedProfiles);
+    realtimeHub.notify('rombel', 'UPDATE', syncedRombels);
+    realtimeHub.notify('profiles', 'UPDATE', syncedProfiles);
+
+    return { addedRombels, addedTeachers, addedStudents };
+  },
+  createSchool(
+    schoolData: Omit<School, 'id' | 'created_at'>,
+    options: { autoProvisionStarterData?: boolean } = { autoProvisionStarterData: true }
+  ): School {
     const schools = this.getSchools();
     const newSchool: School = {
       ...schoolData,
@@ -275,6 +505,15 @@ export const localDB = {
     };
     const updated = [newSchool, ...schools];
     this.saveSchools(updated);
+
+    if (options.autoProvisionStarterData !== false) {
+      this.provisionMissingGradesForSchool(
+        newSchool.id,
+        newSchool.nama,
+        newSchool.tahun_ajaran_aktif || '2024/2025'
+      );
+    }
+
     this.addAuditLog({
       school_id: newSchool.id,
       school_nama: newSchool.nama,
@@ -362,11 +601,19 @@ export const localDB = {
     const cleanNisNip = userData.nis_nip.trim();
     const cleanEmail = userData.email.trim().toLowerCase();
 
-    // Check duplicate NIS/NIP
-    if (profiles.some((p) => p.nis_nip.toLowerCase() === cleanNisNip.toLowerCase())) {
+    const targetSchoolId = userData.school_id || 'sch-sdn01';
+
+    // Check duplicate NIS/NIP within the same school
+    if (
+      profiles.some(
+        (p) =>
+          p.nis_nip.toLowerCase() === cleanNisNip.toLowerCase() &&
+          (p.school_id || 'sch-sdn01') === targetSchoolId
+      )
+    ) {
       return {
         success: false,
-        error: `Nomor Induk (${cleanNisNip}) sudah terdaftar dalam sistem. Gunakan nomor lain.`,
+        error: `Nomor Induk (${cleanNisNip}) sudah terdaftar di sekolah ini. Gunakan nomor lain.`,
       };
     }
 

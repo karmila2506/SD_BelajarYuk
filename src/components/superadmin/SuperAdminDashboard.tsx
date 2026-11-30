@@ -38,7 +38,7 @@ interface SuperAdminDashboardProps {
 export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShowToast }) => {
   const { user, activeSchoolId, setActiveSchoolId } = useAuth();
 
-  const [activeTab, setActiveTab] = useState<'OVERVIEW' | 'SEKOLAH' | 'ADMINS' | 'AUDIT_LOGS' | 'KONFIGURASI'>('OVERVIEW');
+  const [activeTab, setActiveTab] = useState<'OVERVIEW' | 'SEKOLAH' | 'PENGGUNA' | 'ADMINS' | 'AUDIT_LOGS' | 'KONFIGURASI'>('OVERVIEW');
 
   // Data states
   const [schools, setSchools] = useState<School[]>([]);
@@ -48,6 +48,10 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
   // Search & Filter states
   const [searchSchool, setSearchSchool] = useState('');
   const [filterPackage, setFilterPackage] = useState<string>('ALL');
+  const [searchUser, setSearchUser] = useState('');
+  const [filterUserSchool, setFilterUserSchool] = useState<string>('ALL');
+  const [filterUserRole, setFilterUserRole] = useState<'ALL' | 'ADMIN' | 'GURU' | 'SISWA'>('ALL');
+  const [filterUserKelas, setFilterUserKelas] = useState<string>('ALL');
   const [searchAudit, setSearchAudit] = useState('');
   const [filterAuditSchool, setFilterAuditSchool] = useState<string>('ALL');
   const [filterAuditRole, setFilterAuditRole] = useState<string>('ALL');
@@ -55,6 +59,8 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
   // Modals
   const [showAddSchoolModal, setShowAddSchoolModal] = useState(false);
   const [editingSchool, setEditingSchool] = useState<School | null>(null);
+  const [autoProvisionStarterData, setAutoProvisionStarterData] = useState(true);
+  const [deleteTargetSchool, setDeleteTargetSchool] = useState<School | null>(null);
   const [showAddAdminModal, setShowAddAdminModal] = useState(false);
   const [showResetPasswordModal, setShowResetPasswordModal] = useState(false);
   const [targetAdminUser, setTargetAdminUser] = useState<UserProfile | null>(null);
@@ -113,6 +119,7 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
   // School CRUD
   const handleOpenAddSchool = () => {
     setEditingSchool(null);
+    setAutoProvisionStarterData(true);
     setSchoolForm({
       npsn: '',
       nama: '',
@@ -171,9 +178,12 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
       });
       onShowToast(`Sekolah ${schoolForm.nama} berhasil diperbarui!`, 'success');
     } else {
-      const newSc = localDB.createSchool({
-        ...schoolForm,
-      });
+      const newSc = localDB.createSchool(
+        {
+          ...schoolForm,
+        },
+        { autoProvisionStarterData }
+      );
       localDB.addAuditLog({
         user_id: user?.id || 'superadmin',
         user_nama: user?.nama || 'Super Admin',
@@ -183,11 +193,42 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
         aksi: 'CREATE_SCHOOL',
         deskripsi: `Super Admin menambahkan sekolah baru: ${newSc.nama} (Paket: ${newSc.paket_layanan})`,
       });
-      onShowToast(`Sekolah ${newSc.nama} berhasil didaftarkan!`, 'success');
+      onShowToast(
+        autoProvisionStarterData
+          ? `Sekolah ${newSc.nama} beserta Rombel Kelas 1–6, Wali Kelas, & Siswa Awal berhasil didaftarkan!`
+          : `Sekolah ${newSc.nama} berhasil didaftarkan!`,
+        'success'
+      );
     }
 
     setShowAddSchoolModal(false);
     loadAllData();
+  };
+
+  const handleProvisionGradesForSchool = (sc: School) => {
+    const res = localDB.provisionMissingGradesForSchool(
+      sc.id,
+      sc.nama,
+      sc.tahun_ajaran_aktif || '2024/2025'
+    );
+    if (res.addedRombels === 0 && res.addedTeachers === 0 && res.addedStudents === 0) {
+      onShowToast(`Seluruh tingkatan Kelas 1–6 di ${sc.nama} sudah memiliki rombel & siswa.`, 'info');
+    } else {
+      localDB.addAuditLog({
+        user_id: user?.id || 'superadmin',
+        user_nama: user?.nama || 'Super Admin',
+        user_role: 'SUPER_ADMIN',
+        school_id: sc.id,
+        school_nama: sc.nama,
+        aksi: 'PROVISION_GRADES',
+        deskripsi: `Melengkapi ${res.addedRombels} rombel, ${res.addedTeachers} guru, dan ${res.addedStudents} siswa untuk ${sc.nama}.`,
+      });
+      onShowToast(
+        `Berhasil melengkapi ${res.addedRombels} rombel, ${res.addedTeachers} wali kelas, dan ${res.addedStudents} siswa di ${sc.nama}!`,
+        'success'
+      );
+      loadAllData();
+    }
   };
 
   const handleToggleSchoolStatus = (sc: School) => {
@@ -206,10 +247,9 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
     loadAllData();
   };
 
-  const handleDeleteSchool = (sc: School) => {
-    if (!window.confirm(`PERINGATAN KEAMANAN:\nApakah Anda yakin ingin menghapus sekolah "${sc.nama}"?\nSeluruh data yang terikat akan dihapus secara permanen.`)) {
-      return;
-    }
+  const handleConfirmDeleteSchool = () => {
+    if (!deleteTargetSchool) return;
+    const sc = deleteTargetSchool;
     localDB.deleteSchool(sc.id);
     localDB.addAuditLog({
       user_id: user?.id || 'superadmin',
@@ -221,6 +261,7 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
       deskripsi: `Super Admin menghapus sekolah ${sc.nama} (NPSN: ${sc.npsn}) dari sistem.`,
     });
     onShowToast(`Sekolah ${sc.nama} telah dihapus.`, 'info');
+    setDeleteTargetSchool(null);
     loadAllData();
   };
 
@@ -348,6 +389,31 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
 
   const schoolAdminsList = profiles.filter((p) => p.role === 'ADMIN');
 
+  // Filtered Directory Users (Admin, Guru, Siswa per school)
+  const schoolDirectoryUsers = profiles.filter((p) => {
+    if (p.role === 'SUPER_ADMIN') return false;
+    const pSchoolId = p.school_id || 'sch-sdn01';
+    const matchSchool = filterUserSchool === 'ALL' || pSchoolId === filterUserSchool;
+    const matchRole = filterUserRole === 'ALL' || p.role === filterUserRole;
+    const matchKelas =
+      filterUserKelas === 'ALL' || String(p.tingkat_kelas || '') === filterUserKelas;
+    const q = searchUser.trim().toLowerCase();
+    const matchSearch =
+      !q ||
+      p.nama.toLowerCase().includes(q) ||
+      p.nis_nip.toLowerCase().includes(q) ||
+      p.email.toLowerCase().includes(q) ||
+      (p.rombel_nama && p.rombel_nama.toLowerCase().includes(q)) ||
+      (p.school_nama && p.school_nama.toLowerCase().includes(q));
+    return matchSchool && matchRole && matchKelas && matchSearch;
+  });
+
+  const directoryStatsSource = profiles.filter((p) => {
+    if (p.role === 'SUPER_ADMIN') return false;
+    const pSchoolId = p.school_id || 'sch-sdn01';
+    return filterUserSchool === 'ALL' || pSchoolId === filterUserSchool;
+  });
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-8 animate-in fade-in">
       {/* Super Admin Top Header Banner */}
@@ -404,8 +470,10 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
             <select
               value={activeSchoolId || ''}
               onChange={(e) => {
-                setActiveSchoolId(e.target.value);
-                const chosen = schools.find((s) => s.id === e.target.value);
+                const nextId = e.target.value;
+                setActiveSchoolId(nextId);
+                setFilterUserSchool(nextId);
+                const chosen = schools.find((s) => s.id === nextId);
                 onShowToast(`Beralih fokus ke sekolah: ${chosen?.nama}`, 'info');
               }}
               className="bg-slate-800/90 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:border-indigo-400"
@@ -444,6 +512,18 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
         >
           <Building2 className="w-4 h-4" />
           <span>Manajemen Sekolah ({schools.length})</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('PENGGUNA')}
+          className={`px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shrink-0 ${
+            activeTab === 'PENGGUNA'
+              ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+              : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/80'
+          }`}
+        >
+          <GraduationCap className="w-4 h-4" />
+          <span>Direktori Pengguna ({totalSchoolAdmins + totalTeachers + totalStudents})</span>
         </button>
 
         <button
@@ -620,6 +700,126 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
               </div>
             </div>
           </div>
+
+          {/* Per-School Account Breakdown */}
+          <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                  <SchoolIcon className="w-4 h-4 text-indigo-600" />
+                  <span>Sebaran Admin, Guru & Siswa-Siswi per Sekolah</span>
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Klik inspeksi pengguna untuk melihat daftar lengkap Admin, Guru kelas 1-6, dan Siswa-Siswi di setiap sekolah.
+                </p>
+              </div>
+              <button
+                onClick={() => {
+                  setFilterUserSchool('ALL');
+                  setFilterUserRole('ALL');
+                  setActiveTab('PENGGUNA');
+                }}
+                className="text-xs font-bold text-blue-600 hover:underline self-start sm:self-auto"
+              >
+                Buka Direktori Lengkap &rarr;
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {schools.map((sc) => {
+                const admCount = profiles.filter((p) => p.role === 'ADMIN' && p.school_id === sc.id).length;
+                const guruCount = profiles.filter((p) => p.role === 'GURU' && p.school_id === sc.id).length;
+                const siswaList = profiles.filter((p) => p.role === 'SISWA' && p.school_id === sc.id);
+                const siswaCount = siswaList.length;
+                const schoolRombels = localDB.getRombel().filter((r) => (r.school_id || 'sch-sdn01') === sc.id);
+                const rombelCount = schoolRombels.length;
+                const hasEmptyGrade = [1, 2, 3, 4, 5, 6].some(
+                  (k) => siswaList.filter((st) => st.tingkat_kelas === k).length === 0
+                );
+
+                return (
+                  <div
+                    key={sc.id}
+                    className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3 flex flex-col justify-between"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-extrabold text-slate-900 text-sm line-clamp-1">{sc.nama}</span>
+                        <span
+                          className={`text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ${
+                            sc.status_aktif ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+                          }`}
+                        >
+                          {sc.status_aktif ? 'Aktif' : 'Nonaktif'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-500 font-mono">NPSN: {sc.npsn} • {rombelCount} Rombel</p>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 text-center">
+                      <div className="bg-white p-2 rounded-xl border border-purple-100">
+                        <div className="text-base font-black text-purple-700">{admCount}</div>
+                        <div className="text-[10px] font-bold text-slate-500">Admin</div>
+                      </div>
+                      <div className="bg-white p-2 rounded-xl border border-amber-100">
+                        <div className="text-base font-black text-amber-700">{guruCount}</div>
+                        <div className="text-[10px] font-bold text-slate-500">Guru</div>
+                      </div>
+                      <div className="bg-white p-2 rounded-xl border border-blue-100">
+                        <div className="text-base font-black text-blue-700">{siswaCount}</div>
+                        <div className="text-[10px] font-bold text-slate-500">Siswa/i</div>
+                      </div>
+                    </div>
+
+                    {/* Sebaran siswa per tingkat kelas 1-6 */}
+                    <div className="grid grid-cols-6 gap-1 text-center">
+                      {[1, 2, 3, 4, 5, 6].map((k) => {
+                        const kCount = siswaList.filter((st) => st.tingkat_kelas === k).length;
+                        return (
+                          <div
+                            key={k}
+                            className={`py-1 rounded-lg border text-[10px] font-bold ${
+                              kCount > 0
+                                ? 'bg-white border-slate-200 text-slate-700'
+                                : 'bg-rose-50 border-rose-200 text-rose-600'
+                            }`}
+                            title={`Kelas ${k}: ${kCount} siswa`}
+                          >
+                            <div>K{k}</div>
+                            <div className="font-black">{kCount}</div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      {(rombelCount < 6 || hasEmptyGrade) && (
+                        <button
+                          onClick={() => handleProvisionGradesForSchool(sc)}
+                          className="w-full py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-[11px] transition flex items-center justify-center gap-1.5"
+                        >
+                          <Sparkles className="w-3.5 h-3.5" />
+                          <span>Lengkapi Kelas 1–6 & Siswa</span>
+                        </button>
+                      )}
+                      <button
+                        onClick={() => {
+                          setFilterUserSchool(sc.id);
+                          setFilterUserRole('ALL');
+                          setFilterUserKelas('ALL');
+                          setActiveTab('PENGGUNA');
+                        }}
+                        className="w-full py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-extrabold text-xs transition flex items-center justify-center gap-1.5"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Lihat Pengguna Sekolah</span>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       )}
 
@@ -687,8 +887,14 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
               </thead>
               <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
                 {filteredSchools.map((sc) => {
-                  const studentCount = profiles.filter((p) => p.role === 'SISWA' && p.school_id === sc.id).length;
+                  const adminCount = profiles.filter((p) => p.role === 'ADMIN' && p.school_id === sc.id).length;
+                  const studentList = profiles.filter((p) => p.role === 'SISWA' && p.school_id === sc.id);
+                  const studentCount = studentList.length;
                   const teacherCount = profiles.filter((p) => p.role === 'GURU' && p.school_id === sc.id).length;
+                  const rombelCount = localDB.getRombel().filter((r) => (r.school_id || 'sch-sdn01') === sc.id).length;
+                  const needsGradeProvision =
+                    rombelCount < 6 ||
+                    [1, 2, 3, 4, 5, 6].some((k) => studentList.filter((s) => s.tingkat_kelas === k).length === 0);
 
                   return (
                     <tr key={sc.id} className="hover:bg-slate-50/80 transition">
@@ -700,7 +906,7 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
                           <div>
                             <div className="font-extrabold text-slate-900 text-sm">{sc.nama}</div>
                             <div className="text-[11px] text-slate-400 font-mono">
-                              NPSN: {sc.npsn} • {studentCount} Siswa • {teacherCount} Guru
+                              NPSN: {sc.npsn} • {rombelCount} Rombel • {adminCount} Admin • {teacherCount} Guru • {studentCount} Siswa
                             </div>
                           </div>
                         </div>
@@ -760,17 +966,32 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
 
                       <td className="py-3 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
+                          {needsGradeProvision && (
+                            <button
+                              onClick={() => handleProvisionGradesForSchool(sc)}
+                              className="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px] transition flex items-center gap-1"
+                              title="Lengkapi rombel, wali kelas & siswa kelas 1-6 yang masih kosong"
+                            >
+                              <Sparkles className="w-3.5 h-3.5" />
+                              <span>Lengkapi 1–6</span>
+                            </button>
+                          )}
+
                           <button
                             onClick={() => {
                               setActiveSchoolId(sc.id);
-                              onShowToast(`Beralih fokus ke ${sc.nama}`, 'info');
+                              setFilterUserSchool(sc.id);
+                              setFilterUserRole('ALL');
+                              setFilterUserKelas('ALL');
+                              setActiveTab('PENGGUNA');
+                              onShowToast(`Menampilkan data pengguna ${sc.nama}`, 'info');
                             }}
                             className={`p-1.5 rounded-lg border transition ${
                               activeSchoolId === sc.id
                                 ? 'bg-indigo-600 text-white border-indigo-600'
                                 : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border-slate-200'
                             }`}
-                            title="Inspeksi data sekolah ini"
+                            title="Lihat Admin, Guru & Siswa sekolah ini"
                           >
                             <Eye className="w-4 h-4" />
                           </button>
@@ -784,7 +1005,7 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
                           </button>
 
                           <button
-                            onClick={() => handleDeleteSchool(sc)}
+                            onClick={() => setDeleteTargetSchool(sc)}
                             className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition"
                             title="Hapus Sekolah"
                           >
@@ -795,6 +1016,211 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
                     </tr>
                   );
                 })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================== */}
+      {/* TAB 2B: DIREKTORI PENGGUNA LINTAS SEKOLAH (ADMIN, GURU, SISWA/SISWI) */}
+      {/* ====================================================================== */}
+      {activeTab === 'PENGGUNA' && (
+        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h2 className="text-lg font-black text-slate-900">
+                Direktori Admin, Guru & Siswa-Siswi per Sekolah
+              </h2>
+              <p className="text-xs text-slate-500">
+                Pantau kelengkapan akun administrator, wali kelas (1–6), dan peserta didik di seluruh sekolah mitra.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+              <span className="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200">
+                {directoryStatsSource.filter((p) => p.role === 'ADMIN').length} Admin
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200">
+                {directoryStatsSource.filter((p) => p.role === 'GURU').length} Guru
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">
+                {directoryStatsSource.filter((p) => p.role === 'SISWA').length} Siswa/Siswi
+              </span>
+            </div>
+          </div>
+
+          {/* Filter Bar */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <select
+              value={filterUserSchool}
+              onChange={(e) => setFilterUserSchool(e.target.value)}
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold focus:outline-none focus:border-blue-500 bg-white"
+            >
+              <option value="ALL">Semua Sekolah ({schools.length})</option>
+              {schools.map((sc) => (
+                <option key={sc.id} value={sc.id}>
+                  {sc.nama} ({sc.status_aktif ? 'Aktif' : 'Nonaktif'})
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={filterUserRole}
+              onChange={(e) => setFilterUserRole(e.target.value as any)}
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold focus:outline-none focus:border-blue-500 bg-white"
+            >
+              <option value="ALL">Semua Role (Admin, Guru, Siswa)</option>
+              <option value="ADMIN">Admin Sekolah</option>
+              <option value="GURU">Guru / Wali Kelas</option>
+              <option value="SISWA">Siswa & Siswi</option>
+            </select>
+
+            <select
+              value={filterUserKelas}
+              onChange={(e) => setFilterUserKelas(e.target.value)}
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold focus:outline-none focus:border-blue-500 bg-white"
+            >
+              <option value="ALL">Semua Tingkat Kelas</option>
+              {[1, 2, 3, 4, 5, 6].map((k) => (
+                <option key={k} value={String(k)}>
+                  Kelas {k} SD
+                </option>
+              ))}
+            </select>
+
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchUser}
+                onChange={(e) => setSearchUser(e.target.value)}
+                placeholder="Cari nama, NIS/NIP, email..."
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-blue-500"
+              />
+            </div>
+          </div>
+
+          {/* Per-grade Student Count Pills */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setFilterUserKelas('ALL')}
+              className={`px-3 py-1 rounded-xl text-[11px] font-bold transition ${
+                filterUserKelas === 'ALL'
+                  ? 'bg-slate-900 text-white'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              Semua Tingkat ({directoryStatsSource.filter((p) => p.role === 'SISWA').length} Siswa)
+            </button>
+            {[1, 2, 3, 4, 5, 6].map((k) => {
+              const count = directoryStatsSource.filter(
+                (p) => p.role === 'SISWA' && p.tingkat_kelas === k
+              ).length;
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setFilterUserKelas(String(k))}
+                  className={`px-3 py-1 rounded-xl text-[11px] font-bold transition ${
+                    filterUserKelas === String(k)
+                      ? 'bg-blue-600 text-white'
+                      : count > 0
+                      ? 'bg-blue-50 text-blue-700 hover:bg-blue-100'
+                      : 'bg-rose-50 text-rose-600 hover:bg-rose-100'
+                  }`}
+                >
+                  Kls {k} ({count} anak)
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Directory Table */}
+          <div className="overflow-x-auto rounded-2xl border border-slate-200">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 text-slate-600 font-extrabold uppercase tracking-wider border-b border-slate-200">
+                <tr>
+                  <th className="py-3 px-4">Nama Pengguna</th>
+                  <th className="py-3 px-4">Peran</th>
+                  <th className="py-3 px-4">Sekolah</th>
+                  <th className="py-3 px-4">NIS / NIP</th>
+                  <th className="py-3 px-4">Email Login</th>
+                  <th className="py-3 px-4">Kelas / Rombel</th>
+                  <th className="py-3 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
+                {schoolDirectoryUsers.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="py-10 text-center text-slate-400">
+                      Tidak ada pengguna yang cocok dengan filter yang dipilih.
+                    </td>
+                  </tr>
+                ) : (
+                  schoolDirectoryUsers.map((u) => {
+                    const sc = schools.find((s) => s.id === (u.school_id || 'sch-sdn01'));
+                    return (
+                      <tr key={u.id} className="hover:bg-slate-50/80 transition">
+                        <td className="py-3 px-4">
+                          <div className="flex items-center gap-2.5">
+                            <img
+                              src={u.avatar_url || 'https://api.dicebear.com/7.x/bottts/svg?seed=user'}
+                              alt={u.nama}
+                              className="w-8 h-8 rounded-xl object-cover bg-slate-100 border border-slate-200 shrink-0"
+                            />
+                            <span className="font-extrabold text-slate-900">{u.nama}</span>
+                          </div>
+                        </td>
+                        <td className="py-3 px-4">
+                          <span
+                            className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${
+                              u.role === 'ADMIN'
+                                ? 'bg-purple-100 text-purple-800'
+                                : u.role === 'GURU'
+                                ? 'bg-amber-100 text-amber-800'
+                                : 'bg-blue-100 text-blue-800'
+                            }`}
+                          >
+                            {u.role}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4">
+                          <div className="font-bold text-slate-800">{sc?.nama || u.school_nama || '-'}</div>
+                          {sc && !sc.status_aktif && (
+                            <span className="text-[10px] text-rose-600 font-bold">Sekolah Nonaktif</span>
+                          )}
+                        </td>
+                        <td className="py-3 px-4 font-mono text-slate-600">{u.nis_nip}</td>
+                        <td className="py-3 px-4 font-mono text-[11px] text-slate-500">{u.email}</td>
+                        <td className="py-3 px-4">
+                          {u.rombel_nama ? (
+                            <span className="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-bold">
+                              Kelas {u.rombel_nama}
+                            </span>
+                          ) : (
+                            <span className="text-slate-400">Administrator Sekolah</span>
+                          )}
+                        </td>
+                        <td className="py-3 px-4 text-right">
+                          <button
+                            onClick={() => {
+                              setTargetAdminUser(u);
+                              setNewAdminPassword('');
+                              setShowResetPasswordModal(true);
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-blue-50 text-blue-600 border border-slate-200 font-bold text-[11px] transition"
+                            title="Reset sandi akun ini"
+                          >
+                            <KeyRound className="w-3 h-3" />
+                            <span>Reset Sandi</span>
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
               </tbody>
             </table>
           </div>
@@ -1241,6 +1667,23 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
                 </div>
               </div>
 
+              {!editingSchool && (
+                <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-blue-50/70 border border-blue-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={autoProvisionStarterData}
+                    onChange={(e) => setAutoProvisionStarterData(e.target.checked)}
+                    className="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                  />
+                  <span className="text-xs font-bold text-blue-900 leading-snug">
+                    Otomatis buat Rombel Kelas 1–6, Wali Kelas, & Siswa-Siswi Awal
+                    <span className="block text-[11px] font-medium text-blue-700 mt-0.5">
+                      Menjaga seluruh tingkatan kelas 1 sampai 6 langsung terisi guru dan anak-anak begitu sekolah dibuat.
+                    </span>
+                  </span>
+                </label>
+              )}
+
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
                 <button
                   type="button"
@@ -1408,6 +1851,46 @@ export const SuperAdminDashboard: React.FC<SuperAdminDashboardProps> = ({ onShow
                 className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm"
               >
                 Simpan Sandi Baru
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================== */}
+      {/* MODAL: KONFIRMASI HAPUS SEKOLAH */}
+      {/* ====================================================================== */}
+      {deleteTargetSchool && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4 animate-in zoom-in-95">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-rose-50 text-rose-600 rounded-xl">
+                <AlertTriangle className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="font-black text-slate-900 text-base">Hapus Sekolah?</h4>
+                <p className="text-xs text-slate-500">NPSN: {deleteTargetSchool.npsn}</p>
+              </div>
+            </div>
+
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Apakah Anda yakin ingin menghapus <strong>{deleteTargetSchool.nama}</strong> dari daftar platform? Tindakan ini tidak dapat dibatalkan.
+            </p>
+
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setDeleteTargetSchool(null)}
+                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmDeleteSchool}
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm"
+              >
+                Ya, Hapus Sekolah
               </button>
             </div>
           </div>

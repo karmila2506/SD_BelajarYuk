@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Download, Search, Star, Filter, CheckCircle2 } from 'lucide-react';
 import { localDB } from '../../lib/supabase';
+import { useAuth } from '../../context/AuthContext';
 import { downloadCSV } from '../../lib/kurikulum';
 import { useRealtimeSubscription } from '../../hooks/useRealtimeData';
 
@@ -9,19 +10,34 @@ interface SchoolGradeRecapProps {
 }
 
 export const SchoolGradeRecap: React.FC<SchoolGradeRecapProps> = ({ onShowToast }) => {
-  const [pengumpulanList, setPengumpulanList] = useState(localDB.getPengumpulan());
+  const { user } = useAuth();
+  const targetSchoolId = user?.school_id || 'sch-sdn01';
+
+  const getSchoolSubmissions = () => {
+    const schoolStudentIds = new Set(
+      localDB
+        .getProfiles()
+        .filter((p) => p.role === 'SISWA' && (p.school_id || 'sch-sdn01') === targetSchoolId)
+        .map((p) => p.id)
+    );
+    return localDB
+      .getPengumpulan()
+      .filter((p) => (p.school_id ? p.school_id === targetSchoolId : schoolStudentIds.has(p.siswa_id)));
+  };
+
+  const [pengumpulanList, setPengumpulanList] = useState(getSchoolSubmissions);
   const [search, setSearch] = useState('');
 
   useRealtimeSubscription({
     table: 'pengumpulan',
     onChange: () => {
-      setPengumpulanList(localDB.getPengumpulan());
+      setPengumpulanList(getSchoolSubmissions());
     },
   });
 
   const handleExportAll = () => {
     if (pengumpulanList.length === 0) {
-      alert('Belum ada data nilai tersimpan.');
+      onShowToast('Belum ada data nilai tersimpan untuk sekolah ini.', 'info');
       return;
     }
 

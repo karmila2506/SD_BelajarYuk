@@ -58,7 +58,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     setLoading(false);
 
-    // Active simulated users from class 1 - 6
+    // Active simulated users from class 1 - 6 across active schools
     setOnlineUsers([
       'usr-siswa-1-1',
       'usr-siswa-2-1',
@@ -66,6 +66,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       'usr-guru-1',
       'usr-guru-3',
       'usr-guru-5',
+      'usr-siswa-t2-1-1',
+      'usr-siswa-t2-4-1',
+      'usr-guru-t2-1',
+      'usr-guru-t2-4',
     ]);
 
     // Realtime subscription for profile changes (e.g. role update, avatar, status)
